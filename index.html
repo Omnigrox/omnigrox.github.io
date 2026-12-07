@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Артём Иванов — Видеопродюсер, Режиссёр монтажа & AI-продакшн</title>
+  <meta name="description" content="Портфолио Артёма Иванова: 300M+ просмотров, 3000+ роликов, 9,5 лет в продакшне. Проекты для Димы Масленникова, REPO, TheSoul Publishing, Странотеки и автономный AI-видеопродакшн." />
+
+  <!-- OpenGraph для красивого превью ссылок в Telegram и HH -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Артём Иванов — Портфолио видеопродюсера (300M+ просмотров)" />
+  <meta property="og:description" content="Интерактивное погружение от верхушки айсберга (0 м) до машинного отделения AI-продакшна (-1500 м)." />
+  <meta property="og:image" content="assets/portrait.jpg" />
+
+  <!-- Встроенный SVG-фавикон (исключает 404 в консоли) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338e8ff'/%3E%3Cstop offset='100%25' stop-color='%23041624'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2303101d'/%3E%3Cpolygon points='32,8 52,32 42,56 22,56 12,32' fill='url(%23g)'/%3E%3Cpolygon points='32,8 52,32 32,26' fill='%23ffffff' fill-opacity='0.65'/%3E%3C/svg%3E" />
+
+  <!-- Шрифты: Unbounded (кинематографичная кириллица), Inter (читабельность), JetBrains Mono (телеметрия) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Unbounded', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            'abyss-cyan': '#38e8ff',
+            'abyss-deep': '#020b16',
+            'magma-orange': '#ff5c1a',
+            'magma-gold': '#ffb347'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Ранние обработчики резервного рендера (доступны до загрузки <img> в DOM) -->
+  <script>
+    (function initEarlyFallbacks() {
+      // Детализированные векторные рендеры оборудования (резерв, если файл не загрузился)
+      const EQUIPMENT_SVGS = {
+        'sony-fx6': `
+          <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-[0_12px_28px_rgba(56,232,255,0.28)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="fxBody" x1="20" y1="40" x2="195" y2="180" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#27475d"/><stop offset="0.55" stop-color="#0d1e2c"/><stop offset="1" stop-color="#061019"/>
+              </linearGradient>
+              <radialGradient id="fxLens" cx="0.45" cy="0.45" r="0.55">
+                <stop stop-color="#56f0ff" stop-opacity="0.75"/><stop offset="0.45" stop-color="#113c52"/><stop offset="1" stop-color="#050e17"/>
+              </radialGradient>
+            </defs>
+            <path d="M72 64 C72 52 84 44 102 44 H146 C158 44 166 52 166 64 V78 H148 V64 C148 59 144 56 138 56 H104 C96 56 90 60 90 68 V82 H72 V64 Z" fill="url(#fxBody)" stroke="#38e8ff" stroke-opacity="0.45" stroke-width="1.5"/>
+            <rect x="64" y="80" width="118" height="76" rx="14" fill="url(#fxBody)" stroke="#38e8ff" stroke-opacity="0.55" stroke-width="1.5"/>
+            <rect x="30" y="92" width="44" height="52" rx="10" fill="#0b1a27" stroke="#7ceeff" stroke-opacity="0.55" stroke-width="1.5"/>
+            <circle cx="52" cy="118" r="21" fill="url(#fxLens)" stroke="#38e8ff" stroke-width="2"/>
+            <circle cx="52" cy="118" r="11" fill="#04101b" stroke="#9ff4ff" stroke-opacity="0.6" stroke-width="1.2"/>
+            <rect x="62" y="109" width="7" height="7" rx="1.5" fill="#ff5c1a"/>
+            <circle cx="152" cy="98" r="4" fill="#ff3b30"/>
+            <rect x="108" y="104" width="54" height="32" rx="5" fill="#04111c" stroke="#38e8ff" stroke-opacity="0.35"/>
+            <text x="115" y="123" fill="#8eefff" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">SONY FX6</text>
+            <text x="110" y="176" text-anchor="middle" fill="#7beeff" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">CINEMA LINE</text>
+          </svg>`,
+        'maslennikov-logo': `
+          <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-[0_12px_28px_rgba(56,232,255,0.3)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="28" y="28" width="164" height="164" rx="16" fill="#081928" fill-opacity="0.92" stroke="#53ecff" stroke-width="4"/>
+            <rect x="38" y="38" width="144" height="144" rx="10" stroke="#38e8ff" stroke-opacity="0.35" stroke-width="1.5"/>
+            <circle cx="46" cy="46" r="3" fill="#9bf5ff"/><circle cx="174" cy="46" r="3" fill="#9bf5ff"/>
+            <circle cx="46" cy="174" r="3" fill="#9bf5ff"/><circle cx="174" cy="174" r="3" fill="#9bf5ff"/>
+            <!-- Две бегущие фигуры в стиле логотипа -->
+            <circle cx="88" cy="68" r="11" fill="#e6fbff"/>
+            <path d="M62 84 H92 L106 106 L86 116 L108 134 L104 166 H90 L92 140 L70 124 L56 146 L44 138 L68 104 L62 84 Z" fill="#e6fbff"/>
+            <circle cx="144" cy="84" r="10" fill="#aef4ff"/>
+            <path d="M116 74 L138 100 L158 96 L168 112 L152 122 L144 114 L138 128 L162 158 L149 166 L128 138 L116 152 L106 144 L122 118 L108 82 Z" fill="#aef4ff"/>
+          </svg>`,
+        'dji-mic2': `
+          <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-[0_12px_28px_rgba(56,232,255,0.3)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g transform="rotate(-12 110 110)">
+              <rect x="64" y="38" width="92" height="144" rx="20" fill="#091d2d" fill-opacity="0.92" stroke="#38e8ff" stroke-width="2.5"/>
+              <rect x="74" y="52" width="72" height="116" rx="12" fill="#04101b" stroke="#6ef0ff" stroke-opacity="0.4"/>
+              <!-- Микросхема внутри полупрозрачного корпуса -->
+              <rect x="84" y="64" width="22" height="18" rx="3" fill="#183f59" stroke="#38e8ff" stroke-opacity="0.5"/>
+              <rect x="114" y="64" width="22" height="28" rx="3" fill="#14354c" stroke="#38e8ff" stroke-opacity="0.45"/>
+              <circle cx="148" cy="82" r="4" fill="#34d399"/>
+              <circle cx="148" cy="100" r="4" fill="#ff453a"/>
+              <text x="110" y="122" text-anchor="middle" fill="#e0fbff" font-family="Unbounded, sans-serif" font-size="18" font-weight="800">DJI</text>
+              <text x="110" y="152" text-anchor="middle" fill="#7beeff" font-family="JetBrains Mono, monospace" font-size="10">MIC 2 TX</text>
+            </g>
+          </svg>`,
+        'vivo-x300': `
+          <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-[0_12px_28px_rgba(56,232,255,0.3)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g transform="rotate(-18 110 110)">
+              <rect x="26" y="58" width="168" height="104" rx="18" fill="#0a2031" stroke="#53ecff" stroke-width="2.2"/>
+              <circle cx="134" cy="110" r="38" fill="#04111c" stroke="#7ef2ff" stroke-width="2.5"/>
+              <circle cx="134" cy="110" r="31" stroke="#38e8ff" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+              <circle cx="122" cy="98" r="8" fill="#123d56" stroke="#38e8ff"/>
+              <circle cx="146" cy="98" r="8" fill="#123d56" stroke="#38e8ff"/>
+              <rect x="115" y="116" width="14" height="12" rx="2" fill="#0d2f45" stroke="#ff5c1a"/>
+              <rect x="142" y="116" width="14" height="12" rx="2" fill="#1e40af"/>
+              <text x="149" y="124" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="5" font-weight="800">ZEISS</text>
+              <text x="58" y="114" text-anchor="middle" fill="#c7f6ff" font-family="Inter, sans-serif" font-size="14" font-weight="700">vivo</text>
+              <text x="58" y="128" text-anchor="middle" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="7">X300 ULTRA</text>
+            </g>
+          </svg>`,
+        'youtube-gold': `
+          <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-[0_12px_28px_rgba(255,179,71,0.35)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ytGold" x1="35" y1="25" x2="185" y2="195" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff0b8"/><stop offset="0.45" stop-color="#d4a03a"/><stop offset="1" stop-color="#7c5616"/>
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-10 110 110)">
+              <rect x="46" y="28" width="128" height="164" rx="12" fill="url(#ytGold)" stroke="#ffe8a3" stroke-width="2"/>
+              <rect x="76" y="72" width="68" height="48" rx="13" fill="#4f360d" stroke="#fff3c4" stroke-width="1.5"/>
+              <polygon points="103,85 103,107 124,96" fill="#fff0b8"/>
+              <text x="110" y="148" text-anchor="middle" fill="#2f1f05" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">1,000,000+</text>
+              <text x="110" y="164" text-anchor="middle" fill="#2f1f05" font-family="Inter, sans-serif" font-size="10" font-weight="800">YouTube</text>
+            </g>
+          </svg>`,
+        'tripod-sachtler': `
+          <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-[0_12px_28px_rgba(56,232,255,0.28)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="86" y="30" width="48" height="22" rx="5" fill="#132e42" stroke="#38e8ff" stroke-width="1.8"/>
+            <path d="M134 38 L174 52 L166 96" stroke="#7beeff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="92" y="54" width="36" height="16" rx="4" fill="#0a1e2e" stroke="#ff5c1a" stroke-width="1.6"/>
+            <line x1="100" y1="70" x2="54" y2="192" stroke="#47d9f0" stroke-width="6" stroke-linecap="round"/>
+            <line x1="110" y1="70" x2="110" y2="196" stroke="#22a5bf" stroke-width="6" stroke-linecap="round"/>
+            <line x1="120" y1="70" x2="164" y2="192" stroke="#47d9f0" stroke-width="6" stroke-linecap="round"/>
+            <line x1="68" y1="158" x2="150" y2="158" stroke="#ff5c1a" stroke-opacity="0.75" stroke-width="3"/>
+            <text x="110" y="212" text-anchor="middle" fill="#89f0ff" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.2">SACHTLER 75</text>
+          </svg>`
+      };
+
+      window.renderEquipmentSVG = function renderEquipmentSVG(imgEl, key) {
+        if (!imgEl || !imgEl.parentElement) return;
+        imgEl.style.display = 'none';
+        const wrap = imgEl.parentElement.querySelector('.artifact-svg-fallback');
+        if (wrap) {
+          wrap.innerHTML = EQUIPMENT_SVGS[key] || '';
+          wrap.classList.remove('hidden');
+        }
+      };
+
+      window.renderPortraitFallback = function renderPortraitFallback(imgEl) {
+        if (!imgEl || !imgEl.parentElement) return;
+        imgEl.style.display = 'none';
+        const fb = imgEl.parentElement.querySelector('.portrait-fallback');
+        if (fb) fb.classList.remove('hidden');
+      };
+    })();
+  </script>
+
+  <style>
+    :root {
+      --ice-glow: rgba(56, 232, 255, 0.25);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: #020912;
+      color: #f0f9ff;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Скрытие полос прокрутки в горизонтальных контролах */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Единый фон погружения океана от арктического неба до бездны и магмы */
+    .ocean-world {
+      background: linear-gradient(
+        180deg,
+        #dff4ff 0%,
+        #b6e3fa 8%,
+        #6bc4e8 14%,
+        #0c6b8e 19%,
+        #074363 32%,
+        #04263f 50%,
+        #021528 68%,
+        #020b16 84%,
+        #08070a 93%,
+        #1e0803 100%
+      );
+    }
+
+    /* Кристаллические карточки, встроенные в толщу льда */
+    .ice-embedded {
+      position: relative;
+      background: linear-gradient(155deg, rgba(16, 62, 92, 0.52) 0%, rgba(5, 25, 44, 0.72) 55%, rgba(3, 15, 28, 0.84) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(152, 236, 255, 0.22);
+      box-shadow:
+        0 20px 50px -18px rgba(0, 8, 20, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(56, 232, 255, 0.12);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .ice-embedded::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 30%),
+        rgba(140, 240, 255, 0.14),
+        transparent 62%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .ice-embedded:hover::before {
+      opacity: 1;
+    }
+
+    .ice-embedded:hover {
+      border-color: rgba(110, 238, 255, 0.45);
+      box-shadow:
+        0 26px 60px -16px rgba(0, 12, 28, 0.85),
+        0 0 28px rgba(56, 232, 255, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    }
+
+    /* Светлая ледяная карточка для надводной части (0 м) */
+    .ice-surface-card {
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.78) 0%, rgba(226, 246, 255, 0.62) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 24px 60px -20px rgba(7, 57, 92, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    /* Раскалённая карточка на дне (-1500 м) */
+    .magma-card {
+      background: linear-gradient(155deg, rgba(36, 14, 8, 0.78) 0%, rgba(14, 8, 10, 0.88) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 118, 45, 0.34);
+      box-shadow:
+        0 24px 60px -16px rgba(0, 0, 0, 0.85),
+        0 0 42px rgba(255, 92, 26, 0.16),
+        inset 0 1px 0 rgba(255, 196, 120, 0.25);
+    }
+
+    /* Эффект кристаллизации при появлении карточек */
+    .ice-reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ice-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Подводные артефакты на чёрном фоне — бесшовное вплавление через screen + радиальную маску */
+    .artifact-blend-img {
+      mix-blend-mode: screen;
+      -webkit-mask-image: radial-gradient(circle at center, #000 56%, transparent 94%);
+      mask-image: radial-gradient(circle at center, #000 56%, transparent 94%);
+      filter: contrast(1.08) saturate(1.06);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+
+    .artifact-node:hover .artifact-blend-img {
+      transform: scale(1.07);
+      filter: contrast(1.14) saturate(1.18) drop-shadow(0 0 18px rgba(56, 232, 255, 0.4));
+    }
+
+    /* Лучи солнца под проломом льда */
+    @keyframes causticSway {
+      0%, 100% { transform: skewX(-14deg) scaleX(1); opacity: 0.48; }
+      50% { transform: skewX(-8deg) scaleX(1.08); opacity: 0.72; }
+    }
+    .caustic-beam {
+      animation: causticSway 7s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    /* Мягкое покачивание артефактов в воде */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.6deg); }
+    }
+    .float-slow {
+      animation: floatSlow 6.5s ease-in-out infinite;
+    }
+    .float-slow-alt {
+      animation: floatSlow 8s ease-in-out infinite reverse;
+    }
+
+    /* Анимация прокрутки-индикатора */
+    @keyframes pulseDown {
+      0%, 100% { transform: translateY(0); opacity: 0.9; }
+      50% { transform: translateY(6px); opacity: 0.45; }
+    }
+    .pulse-down {
+      animation: pulseDown 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body class="ocean-world antialiased selection:bg-abyss-cyan/30 selection:text-white">
+
+  <!-- =========================================================
+       СЛОЙ 1: ГЛОБАЛЬНЫЙ CANVAS ПУЗЫРЬКОВ (ПОВЕРХ КАРТОЧЕК, z-30)
+       ========================================================= -->
+  <canvas id="bubbles-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-30"></canvas>
+
+  <!-- =========================================================
+       СЛОЙ 2: ФИКСИРОВАННАЯ НАВИГАЦИЯ (АДАПТИВНАЯ ТЕМА СВЕТЛАЯ/ТЁМНАЯ)
+       ========================================================= -->
+  <header id="main-navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-4">
+      <div id="nav-pill" class="flex items-center justify-between gap-3 px-4 sm:px-5 py-2.5 rounded-2xl bg-white/75 backdrop-blur-xl border border-white/80 shadow-lg shadow-sky-900/10 text-slate-900 transition-all duration-500">
+        <!-- Бренд -->
+        <button type="button" onclick="scrollToSection('level-0', 'up')" class="flex items-center gap-2.5 text-left group cursor-pointer">
+          <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400 to-cyan-700 flex items-center justify-center text-white font-display font-bold text-xs shadow-md group-hover:scale-105 transition-transform">
+            АИ
+          </span>
+          <span class="leading-tight">
+            <span class="block font-display font-bold text-xs sm:text-sm tracking-tight">Артём Иванов</span>
+            <span id="nav-sub" class="block font-mono text-[10px] text-sky-800/75 transition-colors">0 м · Поверхность</span>
+          </span>
+        </button>
+
+        <!-- Якоря по глубинам -->
+        <nav class="hidden md:flex items-center gap-1 font-mono text-xs">
+          <button type="button" onclick="scrollToSection('level-30', 'down')" class="nav-link px-3 py-1.5 rounded-xl hover:bg-sky-500/15 transition-colors cursor-pointer">-30м Флагманы</button>
+          <button type="button" onclick="scrollToSection('level-200', 'down')" class="nav-link px-3 py-1.5 rounded-xl hover:bg-sky-500/15 transition-colors cursor-pointer">-200м Бизнес</button>
+          <button type="button" onclick="scrollToSection('level-600', 'down')" class="nav-link px-3 py-1.5 rounded-xl hover:bg-sky-500/15 transition-colors cursor-pointer">-600м Режиссура</button>
+          <button type="button" onclick="scrollToSection('level-1500', 'down')" class="nav-link px-3 py-1.5 rounded-xl hover:bg-orange-500/20 text-orange-600 font-semibold transition-colors cursor-pointer">-1500м AI & Магма</button>
+        </nav>
+
+        <!-- Действия -->
+        <div class="flex items-center gap-2">
+          <a href="https://t.me/omnigrox" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-md transition-all">
+            <span>Telegram</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       СЛОЙ 3: ИНТЕРАКТИВНЫЙ ГЛУБИНОМЕР СПРАВА (С МИНИ-АЙСБЕРГОМ)
+       ========================================================= -->
+  <aside id="depth-gauge" class="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-end gap-3 select-none">
+    <!-- Телеметрия -->
+    <div id="gauge-card" class="px-3 py-2.5 rounded-2xl bg-white/80 backdrop-blur-xl border border-white/85 shadow-lg text-slate-900 text-right font-mono transition-all duration-500 min-w-[112px]">
+      <div class="text-[9px] uppercase tracking-widest opacity-65">ГЛУБИНА</div>
+      <div id="gauge-meters" class="text-base font-bold leading-tight">0 м</div>
+      <div class="mt-1.5 pt-1.5 border-t border-current/15 flex items-center justify-end gap-2 text-[10px] opacity-80">
+        <span id="gauge-atm">1.0 ATM</span>
+        <span>·</span>
+        <span id="gauge-temp">-4°C</span>
+      </div>
+    </div>
+
+    <!-- Вертикальная шкала с силуэтом айсберга -->
+    <div id="gauge-track-box" class="relative w-12 h-64 rounded-2xl bg-white/70 backdrop-blur-xl border border-white/80 shadow-lg flex flex-col items-center justify-between py-3 transition-all duration-500">
+      <!-- Мини-силуэт айсберга -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-35" viewBox="0 0 48 256" preserveAspectRatio="none">
+        <polygon points="24,14 34,46 14,46" fill="#38bdf8" />
+        <line x1="6" y1="46" x2="42" y2="46" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="2 2" />
+        <polygon points="14,46 34,46 40,124 33,198 24,234 13,186 9,112" fill="#0284c7" />
+      </svg>
+
+      <!-- Индикатор текущего положения -->
+      <div id="gauge-cursor" class="absolute left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-abyss-cyan border-2 border-white shadow-[0_0_12px_#38e8ff] transition-all duration-150 pointer-events-none" style="top: 12px;"></div>
+
+      <!-- Кнопки прыжка по уровням -->
+      <button type="button" onclick="scrollToSection('level-0', 'up')" class="relative z-10 font-mono text-[9px] font-bold hover:text-abyss-cyan cursor-pointer transition-colors" title="0 м — Поверхность">0м</button>
+      <button type="button" onclick="scrollToSection('level-30', 'down')" class="relative z-10 font-mono text-[9px] font-bold hover:text-abyss-cyan cursor-pointer transition-colors" title="-30 м — Флагманы">-30</button>
+      <button type="button" onclick="scrollToSection('level-200', 'down')" class="relative z-10 font-mono text-[9px] font-bold hover:text-abyss-cyan cursor-pointer transition-colors" title="-200 м — Бизнес">-200</button>
+      <button type="button" onclick="scrollToSection('level-600', 'down')" class="relative z-10 font-mono text-[9px] font-bold hover:text-abyss-cyan cursor-pointer transition-colors" title="-600 м — Режиссура">-600</button>
+      <button type="button" onclick="scrollToSection('level-1500', 'down')" class="relative z-10 font-mono text-[9px] font-bold text-orange-500 hover:text-orange-300 cursor-pointer transition-colors" title="-1500 м — Магма & AI">-1500</button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       ОСНОВНОЙ КОНТЕНТ: ПОГРУЖЕНИЕ В АЙСБЕРГ (0 м → -1500 м)
+       ========================================================= -->
+  <main class="relative overflow-hidden">
+
+    <!-- =======================================================
+         УРОВЕНЬ 0 М — СОЛНЕЧНАЯ ВЕРХУШКА АЙСБЕРГА (HERO)
+         ======================================================= -->
+    <section id="level-0" class="relative min-h-screen flex flex-col justify-between pt-24 sm:pt-28 pb-12 overflow-hidden">
+      <!-- Солнечное свечение в левом верхнем углу -->
+      <div class="pointer-events-none absolute -top-24 -left-24 w-[460px] h-[460px] rounded-full bg-white/90 blur-3xl opacity-80"></div>
+      <div class="pointer-events-none absolute top-10 left-1/3 w-[520px] h-[300px] rounded-full bg-sky-200/60 blur-3xl"></div>
+
+      <!-- Надводная вершина айсберга (SVG-пик с параллаксом позади Hero) -->
+      <div id="iceberg-tip-layer" class="pointer-events-none absolute inset-x-0 bottom-0 h-[82%] flex justify-center items-end z-0 will-change-transform">
+        <svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
+          <defs>
+            <linearGradient id="tipSun" x1="0.2" y1="0" x2="0.8" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+              <stop offset="55%" stop-color="#e3f6ff" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#9ad8f4" stop-opacity="0.82"/>
+            </linearGradient>
+            <linearGradient id="tipShade" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c3ebfc" stop-opacity="0.92"/>
+              <stop offset="100%" stop-color="#5db4d9" stop-opacity="0.85"/>
+            </linearGradient>
+            <linearGradient id="tipDeepFacet" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#87cee9" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#3c96be" stop-opacity="0.85"/>
+            </linearGradient>
+          </defs>
+          <!-- Дальние ледяные хребты на горизонте -->
+          <polygon points="0,560 190,470 360,520 560,440 760,510 1010,455 1240,520 1440,475 1440,720 0,720" fill="#bce6fa" fill-opacity="0.55"/>
+          <!-- Главный пик айсберга (освещённый левый склон) -->
+          <polygon points="180,720 430,275 680,108 755,290 610,720" fill="url(#tipSun)"/>
+          <!-- Правая затенённая грань пика -->
+          <polygon points="680,108 995,245 1255,720 610,720 755,290" fill="url(#tipShade)"/>
+          <!-- Вторичная кристаллическая грань -->
+          <polygon points="755,290 995,245 1110,480 870,720 610,720" fill="url(#tipDeepFacet)"/>
+          <!-- Острые солнечные блики по рёбрам -->
+          <polyline points="430,275 680,108 755,290 610,720" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.9"/>
+          <line x1="680" y1="108" x2="995" y2="245" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.75"/>
+        </svg>
+      </div>
+
+      <!-- Контент Hero-экрана, встроенный в ледяную вершину -->
+      <div class="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 my-auto">
+        <div class="relative grid grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-center">
+          <!-- Левая колонка: позиционирование и главные цифры -->
+          <div class="col-span-12 sm:col-span-7 relative z-20 space-y-5 sm:space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white text-sky-900 font-mono text-[10px] sm:text-[11px] font-semibold shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>0 М · ВЕРХУШКА АЙСБЕРГА · ОТКРЫТ К ПРОЕКТАМ</span>
+            </div>
+
+            <div class="space-y-2.5 sm:space-y-3 max-w-[66%] sm:max-w-none">
+              <h1 class="font-display font-black text-3xl sm:text-4xl md:text-5xl lg:text-[56px] leading-[1.04] tracking-tight text-slate-950 drop-shadow-[0_2px_14px_rgba(255,255,255,0.75)]">
+                АРТЁМ<br/>ИВАНОВ
+              </h1>
+              <p class="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-sky-950/90 max-w-2xl leading-snug">
+                Видеопродюсер · Режиссёр монтажа · AI-продакшн
+              </p>
+              <p class="text-xs sm:text-sm md:text-base text-slate-800 sm:text-slate-700 max-w-xl leading-relaxed bg-white/50 sm:bg-transparent backdrop-blur-[2px] sm:backdrop-blur-none rounded-xl p-2 sm:p-0 -ml-2 sm:ml-0">
+                Зрители видят только верхушку — миллионы просмотров и лёгкую подачу. Под водой скрыты
+                <strong class="text-slate-950">сценарии, математика удержания, режиссура, воронки продаж и собственный AI-конвейер</strong>.
+              </p>
+            </div>
+
+            <!-- 3 ключевые цифры в единой ледяной сетке -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 max-w-xl">
+              <div class="ice-surface-card rounded-2xl p-3 sm:p-4">
+                <div class="font-display font-extrabold text-lg sm:text-xl md:text-2xl lg:text-3xl text-slate-950">300M+</div>
+                <div class="font-mono text-[9px] sm:text-[11px] text-sky-900/80 mt-0.5 sm:mt-1">просмотров</div>
+              </div>
+              <div class="ice-surface-card rounded-2xl p-3 sm:p-4">
+                <div class="font-display font-extrabold text-lg sm:text-xl md:text-2xl lg:text-3xl text-slate-950">3000+</div>
+                <div class="font-mono text-[9px] sm:text-[11px] text-sky-900/80 mt-0.5 sm:mt-1">роликов</div>
+              </div>
+              <div class="ice-surface-card rounded-2xl p-3 sm:p-4">
+                <div class="font-display font-extrabold text-lg sm:text-xl md:text-2xl lg:text-3xl text-slate-950">9,5 лет</div>
+                <div class="font-mono text-[9px] sm:text-[11px] text-sky-900/80 mt-0.5 sm:mt-1">в продакшне</div>
+              </div>
+            </div>
+
+            <!-- Кнопки действий -->
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+              <button id="dive-btn" type="button" onclick="scrollToSection('level-30', 'down')"
+                class="group inline-flex items-center gap-2.5 sm:gap-3 px-5 sm:px-6 py-3.5 sm:py-4 rounded-2xl bg-slate-950 hover:bg-sky-950 text-white font-display font-bold text-xs sm:text-sm shadow-xl shadow-sky-950/25 transition-all cursor-pointer">
+                <span>Погрузиться под лёд</span>
+                <span class="w-6 h-6 rounded-full bg-abyss-cyan/20 text-abyss-cyan flex items-center justify-center group-hover:translate-y-0.5 transition-transform">↓</span>
+              </button>
+
+              <button type="button" onclick="scrollToSection('level-1500', 'down')"
+                class="inline-flex items-center gap-2 px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl bg-white/85 hover:bg-white border border-white text-slate-900 font-semibold text-xs sm:text-sm shadow-md transition-all cursor-pointer">
+                <span>Сразу на дно: AI & Контакты</span>
+                <span class="text-orange-500">🔥</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Правая колонка: портрет всегда справа от регалий (на мобильных — мягко вписан на правом заднем фоне, от sm и выше — полноценная правая колонка) -->
+          <div class="pointer-events-none sm:pointer-events-auto absolute right-0 top-6 w-[54%] max-w-[230px] z-10 sm:static sm:col-span-5 sm:w-full sm:max-w-none flex justify-end">
+            <div class="relative w-full sm:max-w-[380px] rounded-[28px] sm:bg-white/65 sm:backdrop-blur-xl sm:border sm:border-white/85 sm:p-2.5 sm:shadow-2xl sm:shadow-sky-900/20">
+              <div class="relative aspect-[4/5] rounded-[22px] overflow-hidden bg-gradient-to-b from-sky-200/80 via-sky-700/80 to-slate-950/90">
+                <img
+                  id="hero-portrait-img"
+                  src="assets/portrait.jpg"
+                  alt="Артём Иванов — Видеопродюсер"
+                  class="w-full h-full object-cover object-top"
+                  onerror="window.renderPortraitFallback(this)"
+                />
+                <!-- Стильная монограмма-резерв (если изображение временно недоступно) -->
+                <div class="portrait-fallback hidden absolute inset-0 flex flex-col items-center justify-center text-center p-5 bg-gradient-to-b from-sky-800 via-slate-900 to-slate-950 text-white">
+                  <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-abyss-cyan/15 border border-abyss-cyan/40 flex items-center justify-center mb-3 shadow-[0_0_30px_rgba(56,232,255,0.2)]">
+                    <span class="font-display font-black text-2xl sm:text-3xl text-abyss-cyan">АИ</span>
+                  </div>
+                  <div class="font-display font-bold text-sm sm:text-base">Артём Иванов</div>
+                  <div class="font-mono text-[10px] text-sky-200/75 mt-1">Видеопродюсер · AI</div>
+                </div>
+
+                <!-- Мягкое вписывание в арктический фон (на мобильных — плавный градиент слева и снизу, от sm — холодный ледяной блик) -->
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#dff4ff]/90 via-[#dff4ff]/20 to-transparent sm:from-transparent sm:via-transparent sm:to-transparent"></div>
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#bfe6fa]/90 via-transparent to-white/15 sm:from-sky-950/55 sm:via-transparent sm:to-white/20"></div>
+
+                <!-- Плашка статуса внутри карточки -->
+                <div class="hidden sm:flex absolute bottom-3 inset-x-3 px-3.5 py-2.5 rounded-2xl bg-slate-950/70 backdrop-blur-md border border-white/20 items-center justify-between text-white">
+                  <div>
+                    <div class="font-display font-bold text-xs">Уфа / Worldwide</div>
+                    <div class="font-mono text-[10px] text-sky-200/80">YouTube · Режиссура · AI</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-abyss-cyan/20 border border-abyss-cyan/40 font-mono text-[10px] text-abyss-cyan font-semibold">
+                    TOP 1%
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Подсказка скролла к пролому льда -->
+      <div class="relative z-10 text-center mt-8">
+        <button type="button" onclick="scrollToSection('level-30', 'down')" class="inline-flex flex-col items-center gap-1 font-mono text-[11px] text-sky-950/80 hover:text-sky-950 cursor-pointer">
+          <span>СКРОЛЛ — ПРОБИТЬ ЛЕДЯНУЮ КОРКУ</span>
+          <span class="pulse-down text-base">⌄</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         СЦЕНА ПРОЛОМА ЛЬДА (ПЕРЕХОД 0 М → -30 М)
+         ======================================================= -->
+    <div id="ice-breach-stage" class="relative h-44 sm:h-56 overflow-hidden z-20 -mt-6 select-none pointer-events-none">
+      <!-- Лучи света (каустика), пробивающиеся через разлом в толщу воды -->
+      <div class="absolute inset-x-0 top-10 h-[420px] flex justify-center overflow-visible">
+        <div class="caustic-beam w-[260px] sm:w-[460px] h-full bg-gradient-to-b from-cyan-100/80 via-abyss-cyan/35 to-transparent blur-xl"></div>
+      </div>
+
+      <!-- Левая расходящаяся льдина -->
+      <div id="ice-slab-left" class="absolute left-0 top-0 w-[56%] h-full will-change-transform">
+        <svg viewBox="0 0 800 220" preserveAspectRatio="none" class="w-full h-full drop-shadow-[0_14px_24px_rgba(2,25,45,0.65)]">
+          <defs>
+            <linearGradient id="slabL" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f5fcff"/>
+              <stop offset="52%" stop-color="#bfeaff"/>
+              <stop offset="100%" stop-color="#48a8cf"/>
+            </linearGradient>
+          </defs>
+          <polygon points="0,0 800,0 745,76 785,126 675,186 520,148 390,192 215,152 95,184 0,145" fill="url(#slabL)"/>
+          <polyline points="0,145 95,184 215,152 390,192 520,148 675,186 785,126 745,76 800,0" fill="none" stroke="#ffffff" stroke-width="3" stroke-opacity="0.85"/>
+        </svg>
+      </div>
+
+      <!-- Правая расходящаяся льдина -->
+      <div id="ice-slab-right" class="absolute right-0 top-0 w-[56%] h-full will-change-transform">
+        <svg viewBox="0 0 800 220" preserveAspectRatio="none" class="w-full h-full drop-shadow-[0_14px_24px_rgba(2,25,45,0.65)]">
+          <defs>
+            <linearGradient id="slabR" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#effaff"/>
+              <stop offset="52%" stop-color="#a8e1fa"/>
+              <stop offset="100%" stop-color="#3595be"/>
+            </linearGradient>
+          </defs>
+          <polygon points="0,0 800,0 800,152 680,190 545,148 415,188 265,150 130,185 38,122 65,68" fill="url(#slabR)"/>
+          <polyline points="0,0 65,68 38,122 130,185 265,150 415,188 545,148 680,190 800,152" fill="none" stroke="#ffffff" stroke-width="3" stroke-opacity="0.85"/>
+        </svg>
+      </div>
+
+      <!-- Разлетающиеся осколки льда при проломе -->
+      <div class="ice-shard absolute left-[44%] top-14 w-10 h-10 will-change-transform" data-dx="-140" data-dy="95" data-rot="-48">
+        <svg viewBox="0 0 60 60" class="w-full h-full drop-shadow-lg"><polygon points="8,14 48,6 54,42 22,54 4,34" fill="#d9f5ff" stroke="#ffffff" stroke-width="2"/></svg>
+      </div>
+      <div class="ice-shard absolute left-[52%] top-10 w-12 h-12 will-change-transform" data-dx="155" data-dy="110" data-rot="62">
+        <svg viewBox="0 0 60 60" class="w-full h-full drop-shadow-lg"><polygon points="12,4 54,18 44,54 6,40" fill="#bcecff" stroke="#ffffff" stroke-width="2"/></svg>
+      </div>
+      <div class="ice-shard absolute left-[48%] top-20 w-7 h-7 will-change-transform" data-dx="-55" data-dy="145" data-rot="-95">
+        <svg viewBox="0 0 40 40" class="w-full h-full"><polygon points="6,6 36,12 28,36 4,26" fill="#e6f9ff"/></svg>
+      </div>
+      <div class="ice-shard absolute left-[56%] top-20 w-8 h-8 will-change-transform" data-dx="85" data-dy="130" data-rot="80">
+        <svg viewBox="0 0 40 40" class="w-full h-full"><polygon points="10,2 38,16 24,38 2,22" fill="#9ee2fb"/></svg>
+      </div>
+    </div>
+
+    <!-- =======================================================
+         ПОДВОДНАЯ ЧАСТЬ АЙСБЕРГА (-30 М → -1500 М)
+         Содержит сквозной силуэт подводной глыбы + артефакты по краям
+         ======================================================= -->
+    <div class="relative">
+      <!-- Сквозная подводная глыба айсберга (80% массы под водой, с оранжевым отблеском магмы на киле) -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden z-0">
+        <svg viewBox="0 0 1440 3600" preserveAspectRatio="xMidYMin slice" class="w-full h-full opacity-95">
+          <defs>
+            <linearGradient id="hullMain" x1="0.5" y1="0" x2="0.5" y2="1">
+              <stop offset="0%" stop-color="#3cd2f0" stop-opacity="0.34"/>
+              <stop offset="28%" stop-color="#147da6" stop-opacity="0.28"/>
+              <stop offset="65%" stop-color="#073554" stop-opacity="0.34"/>
+              <stop offset="88%" stop-color="#091b2e" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#ff6a1a" stop-opacity="0.36"/>
+            </linearGradient>
+            <linearGradient id="hullFacetL" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8bf1ff" stop-opacity="0.26"/>
+              <stop offset="60%" stop-color="#0c4f74" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#021424" stop-opacity="0.06"/>
+            </linearGradient>
+            <linearGradient id="hullFacetR" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1b8cb8" stop-opacity="0.25"/>
+              <stop offset="70%" stop-color="#042238" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="#ff5c1a" stop-opacity="0.28"/>
+            </linearGradient>
+            <linearGradient id="keelGlow" x1="0.5" y1="0" x2="0.5" y2="1">
+              <stop offset="0%" stop-color="#38e8ff" stop-opacity="0"/>
+              <stop offset="70%" stop-color="#ff6b22" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#ff8c2e" stop-opacity="0.55"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Основной массив подводного тела айсберга -->
+          <polygon
+            points="160,0 1280,0 1350,620 1210,1360 1275,2040 1070,2780 760,3360 660,3360 355,2740 175,1980 245,1290 105,580"
+            fill="url(#hullMain)"
+            stroke="#5ceeff"
+            stroke-opacity="0.18"
+            stroke-width="2"
+          />
+
+          <!-- Внутренние кристаллические грани (двигаются на лёгком параллаксе) -->
+          <g id="iceberg-parallax-facets" class="will-change-transform">
+            <polygon points="160,0 720,0 590,940 245,1290 105,580" fill="url(#hullFacetL)"/>
+            <polygon points="720,0 1280,0 1350,620 910,1180 590,940" fill="url(#hullFacetR)"/>
+            <polygon points="590,940 910,1180 1210,1360 830,2140 430,1920 245,1290" fill="url(#hullFacetL)" opacity="0.65"/>
+            <polygon points="430,1920 830,2140 1070,2780 710,3340 355,2740" fill="url(#keelGlow)"/>
+            <!-- Светящиеся трещины внутри глыбы -->
+            <polyline points="720,0 590,940 830,2140 710,3340" fill="none" stroke="#9cf5ff" stroke-opacity="0.22" stroke-width="2"/>
+            <polyline points="245,1290 590,940 910,1180 1210,1360" fill="none" stroke="#76eeff" stroke-opacity="0.16" stroke-width="1.5"/>
+            <polyline points="355,2740 710,3340 1070,2780" fill="none" stroke="#ff8a3d" stroke-opacity="0.34" stroke-width="2.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- =====================================================
+           ТОНУЩИЕ ФЛАГМАНСКИЕ АРТЕФАКТЫ ПО КРАЯМ (ПАРАЛЛАКС, md+)
+           ===================================================== -->
+      <div class="pointer-events-none hidden md:block absolute inset-0 z-10 overflow-hidden">
+        <!-- 1. Sony FX6 (слева, зона -30м) -->
+        <div class="artifact-node pointer-events-auto absolute left-2 xl:left-8 top-[4%] w-40 lg:w-52 xl:w-60 group"
+          data-parallax-speed="-0.12" title="Sony FX6 · Cinema Line">
+          <div class="float-slow relative">
+            <img src="assets/sony-fx6.jpg" alt="Sony FX6 Cinema Camera"
+              class="artifact-blend-img w-full aspect-square object-contain"
+              onerror="window.renderEquipmentSVG(this, 'sony-fx6')" />
+            <div class="artifact-svg-fallback hidden w-full aspect-square"></div>
+            <div class="opacity-0 group-hover:opacity-100 transition-opacity absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-full bg-slate-950/90 border border-abyss-cyan/40 font-mono text-[10px] text-abyss-cyan shadow-lg">
+              Sony FX6 · Cinema Line
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 3D-логотип Димы Масленникова (справа, зона -30м) -->
+        <div class="artifact-node pointer-events-auto absolute right-14 xl:right-20 top-[8%] w-36 lg:w-44 xl:w-52 group"
+          data-parallax-speed="0.14" title="Логотип Димы Масленникова">
+          <div class="float-slow-alt relative">
+            <img src="assets/maslennikov-logo.jpg" alt="Логотип Димы Масленникова"
+              class="artifact-blend-img w-full aspect-square object-contain"
+              onerror="window.renderEquipmentSVG(this, 'maslennikov-logo')" />
+            <div class="artifact-svg-fallback hidden w-full aspect-square"></div>
+            <div class="opacity-0 group-hover:opacity-100 transition-opacity absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-full bg-slate-950/90 border border-abyss-cyan/40 font-mono text-[10px] text-abyss-cyan shadow-lg">
+              Дима Масленников · 2 кейса
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. DJI Mic 2 (слева, зона -200м) -->
+        <div class="artifact-node pointer-events-auto absolute left-3 xl:left-12 top-[34%] w-32 lg:w-40 xl:w-48 group"
+          data-parallax-speed="-0.16" title="DJI Mic 2 Shadow Black">
+          <div class="float-slow-alt relative">
+            <img src="assets/dji-mic2.jpg" alt="DJI Mic 2"
+              class="artifact-blend-img w-full aspect-square object-contain"
+              onerror="window.renderEquipmentSVG(this, 'dji-mic2')" />
+            <div class="artifact-svg-fallback hidden w-full aspect-square"></div>
+            <div class="opacity-0 group-hover:opacity-100 transition-opacity absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-full bg-slate-950/90 border border-abyss-cyan/40 font-mono text-[10px] text-abyss-cyan shadow-lg">
+              DJI Mic 2 · Чистый звук
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. vivo X300 Ultra ZEISS (справа, зона -200м) -->
+        <div class="artifact-node pointer-events-auto absolute right-14 xl:right-20 top-[42%] w-40 lg:w-48 xl:w-56 group"
+          data-parallax-speed="0.11" title="vivo X300 Ultra ZEISS">
+          <div class="float-slow relative">
+            <img src="assets/vivo-x300.jpg" alt="vivo X300 Ultra ZEISS"
+              class="artifact-blend-img w-full aspect-video object-contain"
+              onerror="window.renderEquipmentSVG(this, 'vivo-x300')" />
+            <div class="artifact-svg-fallback hidden w-full aspect-square"></div>
+            <div class="opacity-0 group-hover:opacity-100 transition-opacity absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-full bg-slate-950/90 border border-abyss-cyan/40 font-mono text-[10px] text-abyss-cyan shadow-lg">
+              vivo X300 Ultra · ZEISS
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Золотая кнопка YouTube (слева, зона -600м) -->
+        <div class="artifact-node pointer-events-auto absolute left-2 xl:left-10 top-[63%] w-36 lg:w-44 xl:w-52 group"
+          data-parallax-speed="-0.13" title="Золотая кнопка YouTube">
+          <div class="float-slow relative">
+            <img src="assets/youtube-gold.jpg" alt="Золотая кнопка YouTube"
+              class="artifact-blend-img w-full aspect-square object-contain"
+              onerror="window.renderEquipmentSVG(this, 'youtube-gold')" />
+            <div class="artifact-svg-fallback hidden w-full aspect-square"></div>
+            <div class="opacity-0 group-hover:opacity-100 transition-opacity absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-full bg-slate-950/90 border border-amber-400/50 font-mono text-[10px] text-amber-300 shadow-lg">
+              300M+ просмотров YouTube
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Карбоновый штатив Sachtler flowtech 75 (справа, зона -600м) -->
+        <div class="artifact-node pointer-events-auto absolute right-14 xl:right-20 top-[68%] w-36 lg:w-44 xl:w-52 group"
+          data-parallax-speed="0.15" title="Sachtler flowtech 75">
+          <div class="float-slow-alt relative">
+            <img src="assets/tripod-sachtler.jpg" alt="Sachtler flowtech 75"
+              class="artifact-blend-img w-full aspect-square object-contain"
+              onerror="window.renderEquipmentSVG(this, 'tripod-sachtler')" />
+            <div class="artifact-svg-fallback hidden w-full aspect-square"></div>
+            <div class="opacity-0 group-hover:opacity-100 transition-opacity absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-full bg-slate-950/90 border border-abyss-cyan/40 font-mono text-[10px] text-abyss-cyan shadow-lg">
+              Sachtler 75 · Парк техники
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           УРОВЕНЬ -30 М — КРОМКА ВОДЫ (ФЛАГМАНСКИЕ ХИТЫ)
+           ===================================================== -->
+      <section id="level-30" class="relative z-20 pt-10 pb-20 sm:pb-28">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Заголовок уровня -->
+          <div class="ice-reveal mb-10 sm:mb-12">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-abyss-cyan/15 border border-abyss-cyan/35 font-mono text-[11px] text-abyss-cyan mb-3">
+              <span>УРОВЕНЬ -30 М</span>
+              <span>·</span>
+              <span>ФЛАГМАНСКИЕ ХИТЫ</span>
+            </div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight">
+              Масштаб, ритм и удержание
+            </h2>
+            <p class="text-sm sm:text-base text-sky-100/75 mt-2 max-w-2xl">
+              Главные проекты с миллионными охватами — от топ-блогера Рунета до международных вирусных конвейеров.
+            </p>
+          </div>
+
+          <div class="space-y-8">
+            <!-- ФЛАГМАН №1: ДИМА МАСЛЕННИКОВ (2 РОЛИКА: ГОРИЗОНТАЛЬНЫЙ + ВЕРТИКАЛЬНЫЙ) -->
+            <article class="ice-reveal ice-embedded rounded-[28px] p-5 sm:p-7 overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-xl bg-abyss-cyan text-slate-950 font-mono text-[11px] font-bold">ХЕДЛАЙНЕР №1</span>
+                  <span class="px-3 py-1 rounded-xl bg-white/10 border border-white/15 font-mono text-[11px] text-sky-100">ТОП-БЛОГЕР РУНЕТА</span>
+                </div>
+                <span class="font-mono text-xs text-abyss-cyan">Горизонтальный выпуск + Вертикальный анонс</span>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Основной горизонтальный ролик -->
+                <div class="lg:col-span-8 flex flex-col justify-between gap-4">
+                  <div class="relative aspect-video rounded-2xl overflow-hidden bg-slate-950 group cursor-pointer border border-white/15"
+                    onclick="openVideoModal('maslennikov-main')">
+                    <img src="https://i.ytimg.com/vi/HRK03YatnTs/hqdefault.jpg" alt="Дима Масленников — 24 часа я Мистер Бист"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#031424]/90 via-[#031424]/25 to-transparent"></div>
+                    <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-950/80 border border-white/20 font-mono text-[10px] text-white">
+                      16:9 · «24 ЧАСА Я МИСТЕР БИСТ»
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <span class="w-16 h-16 rounded-full bg-abyss-cyan/95 group-hover:bg-white text-[#031424] flex items-center justify-center shadow-[0_0_30px_rgba(56,232,255,0.6)] group-hover:scale-110 transition-all">
+                        <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      </span>
+                    </div>
+                    <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3">
+                      <div>
+                        <div class="font-display font-bold text-base sm:text-lg text-white">Монтаж для Димы Масленникова</div>
+                        <div class="font-mono text-[11px] text-sky-200/85">Сегмент «Кто больше унесёт из магазина техники за 1 минуту»</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="text-xs sm:text-sm text-sky-100/80 leading-relaxed">
+                    Одна из трёх параллельных сюжетных линий масштабного выпуска <strong class="text-white">«24 часа я Мистер Бист»</strong>:
+                    подписчики наперегонки выносят технику из магазина за 60 секунд, а Дима полностью оплачивает их чек.
+                    <strong class="text-white">Весь фрагмент смонтирован мной целиком</strong> — удержание максимальной динамики, таймингов азарта, саунд-дизайна и драматургии челленджа под стандарты канала-миллионника.
+                  </p>
+                </div>
+
+                <!-- Второй ролик: вертикальный мини-сюжет про любимую машину -->
+                <div class="lg:col-span-4 flex flex-col justify-between rounded-2xl bg-slate-950/60 border border-abyss-cyan/25 p-4">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="px-2.5 py-1 rounded-lg bg-abyss-cyan/15 border border-abyss-cyan/35 font-mono text-[10px] text-abyss-cyan font-bold">9:16 · FULL PRODUCTION</span>
+                      <span class="font-mono text-[10px] text-sky-200/70">Бонус-кейс</span>
+                    </div>
+
+                    <div class="relative aspect-[9/12] sm:aspect-[9/11] rounded-xl overflow-hidden bg-gradient-to-br from-[#07263f] via-[#05182b] to-[#020a14] border border-white/15 group cursor-pointer mb-3.5"
+                      onclick="openVideoModal('maslennikov-vertical')">
+                      <!-- Стилизованный вертикальный плеер (без пустых чёрных заглушек) -->
+                      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(56,232,255,0.28),transparent_65%)]"></div>
+                      <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(transparent 95%, rgba(56,232,255,0.35) 95%); background-size: 100% 24px;"></div>
+                      <div class="relative z-10 h-full flex flex-col items-center justify-center p-4 text-center">
+                        <span class="w-12 h-12 rounded-full bg-abyss-cyan text-slate-950 flex items-center justify-center shadow-[0_0_24px_rgba(56,232,255,0.5)] group-hover:scale-110 transition-transform mb-3">
+                          <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </span>
+                        <div class="font-display font-bold text-sm text-white leading-snug mb-1">Прощальный анонс любимого авто Димы</div>
+                        <div class="font-mono text-[10px] text-abyss-cyan">Открыть вертикальный ролик ▶</div>
+                      </div>
+                    </div>
+
+                    <p class="text-xs text-sky-100/75 leading-relaxed">
+                      Вертикальный мини-сюжет и анонс последнего ролика с одной из самых любимых машин Димы, регулярно появлявшейся на канале. <strong class="text-white">Целиком мой продакшн.</strong>
+                    </p>
+                  </div>
+
+                  <button type="button" onclick="openVideoModal('maslennikov-vertical')"
+                    class="mt-3 w-full py-2.5 rounded-xl bg-white/10 hover:bg-abyss-cyan hover:text-slate-950 border border-white/15 font-mono text-[11px] font-bold text-white transition-all cursor-pointer">
+                    Смотреть анонс (9:16) ▶
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- ФЛАГМАН №2: СТАРТАП REPO (@OHmyREPOrtere) С ПЕРЕКЛЮЧАТЕЛЕМ ВИДЕО ↔ STUDIO -->
+            <article class="ice-reveal ice-embedded rounded-[28px] p-5 sm:p-7 overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-xl bg-amber-400 text-slate-950 font-mono text-[11px] font-bold">СТАРТАП REPO</span>
+                  <span class="px-3 py-1 rounded-xl bg-white/10 border border-white/15 font-mono text-[11px] text-amber-200">38M+ ПРОСМОТРОВ ЗА 3 МЕС.</span>
+                  <span class="px-3 py-1 rounded-xl bg-emerald-400/15 border border-emerald-400/35 font-mono text-[11px] text-emerald-300">1M+ ПЕРЕХОДОВ</span>
+                </div>
+
+                <!-- Интерактивный переключатель Видео ↔ YouTube Studio -->
+                <div class="inline-flex p-1 rounded-xl bg-slate-950/75 border border-white/15 font-mono text-[11px]">
+                  <button type="button" data-tab-group="repo" data-tab="video" onclick="switchCardTab('repo', 'video')"
+                    class="tab-btn px-3 py-1.5 rounded-lg bg-abyss-cyan text-slate-950 font-bold cursor-pointer transition-all">
+                    Видео-хиты
+                  </button>
+                  <button type="button" data-tab-group="repo" data-tab="stats" onclick="switchCardTab('repo', 'stats')"
+                    class="tab-btn px-3 py-1.5 rounded-lg text-sky-100/80 hover:text-white cursor-pointer transition-all">
+                    Метрики Studio
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+                <div>
+                  <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Вирусный конвейер YouTube Shorts — Oh my REPOrtere</h3>
+                  <p class="text-xs sm:text-sm text-sky-100/75 mt-1 max-w-2xl">
+                    Запуск и масштабирование Shorts-воронки с нуля: математика первых секунд, петли досмотра выше 150% и управляемый трафик в продукт.
+                  </p>
+                </div>
+                <a href="https://www.youtube.com/@OHmyREPOrtere" target="_blank" rel="noopener noreferrer"
+                  class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-mono text-xs text-abyss-cyan transition-colors">
+                  Канал @OHmyREPOrtere ↗
+                </a>
+              </div>
+
+              <!-- Вкладка 1: Видео-хиты -->
+              <div data-tab-panel="repo:video" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Ролик 1 REPO -->
+                <div class="rounded-2xl bg-slate-950/60 border border-white/15 overflow-hidden flex flex-col">
+                  <div class="relative aspect-video overflow-hidden cursor-pointer group" onclick="openVideoModal('repo-1')">
+                    <img src="https://i.ytimg.com/vi/cVA4CcjOB-s/hqdefault.jpg" alt="REPO karaoke Brainrot OMG EPIC Explosion"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+                    <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-mono text-[10px] font-bold">8,39M ПРОСМОТРОВ</div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <span class="w-13 h-13 w-12 h-12 rounded-full bg-abyss-cyan/95 group-hover:bg-white text-slate-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-all">
+                        <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                    <div>
+                      <div class="font-display font-bold text-sm text-white mb-1">REPO karaoke Brainrot OMG EPIC</div>
+                      <div class="grid grid-cols-3 gap-2 font-mono text-[11px] mt-2">
+                        <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+                          <div class="text-abyss-cyan font-bold">157%</div>
+                          <div class="text-[9px] text-sky-200/70">удержание</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+                          <div class="text-emerald-300 font-bold">82,1%</div>
+                          <div class="text-[9px] text-sky-200/70">досмотр</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+                          <div class="text-amber-300 font-bold">3,5M</div>
+                          <div class="text-[9px] text-sky-200/70">вовлечён.</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flex gap-2">
+                      <button type="button" onclick="openVideoModal('repo-1')" class="flex-1 py-2 rounded-xl bg-abyss-cyan text-slate-950 font-mono text-[11px] font-bold cursor-pointer hover:bg-white transition-colors">Смотреть ▶</button>
+                      <button type="button" onclick="openStatModal('repo-1')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-mono text-[11px] text-sky-100 cursor-pointer transition-colors">Скрин Studio ↗</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Ролик 2 REPO -->
+                <div class="rounded-2xl bg-slate-950/60 border border-white/15 overflow-hidden flex flex-col">
+                  <div class="relative aspect-video overflow-hidden cursor-pointer group" onclick="openVideoModal('repo-2')">
+                    <img src="https://i.ytimg.com/vi/LwHmUInowTo/hqdefault.jpg" alt="REPO Brainrot Gods Horror"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+                    <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 font-mono text-[10px] font-bold">97,2% НЕ СВАЙПНУЛИ</div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <span class="w-12 h-12 rounded-full bg-abyss-cyan/95 group-hover:bg-white text-slate-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-all">
+                        <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                    <div>
+                      <div class="font-display font-bold text-sm text-white mb-1">REPO Brainrot Gods Horror</div>
+                      <div class="grid grid-cols-3 gap-2 font-mono text-[11px] mt-2">
+                        <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+                          <div class="text-emerald-300 font-bold">97,2%</div>
+                          <div class="text-[9px] text-sky-200/70">продолжили</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+                          <div class="text-abyss-cyan font-bold">4,58M</div>
+                          <div class="text-[9px] text-sky-200/70">просмотров</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+                          <div class="text-amber-300 font-bold">+9,4K</div>
+                          <div class="text-[9px] text-sky-200/70">подписч.</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flex gap-2">
+                      <button type="button" onclick="openVideoModal('repo-2')" class="flex-1 py-2 rounded-xl bg-abyss-cyan text-slate-950 font-mono text-[11px] font-bold cursor-pointer hover:bg-white transition-colors">Смотреть ▶</button>
+                      <button type="button" onclick="openStatModal('repo-2')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-mono text-[11px] text-sky-100 cursor-pointer transition-colors">Скрин Studio ↗</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Вкладка 2: Дашборд YouTube Studio -->
+              <div data-tab-panel="repo:stats" class="hidden grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="rounded-2xl bg-slate-950/80 border border-abyss-cyan/30 p-5 flex flex-col justify-between gap-4">
+                  <div>
+                    <div class="font-mono text-[11px] text-abyss-cyan mb-2">YOUTUBE STUDIO · РОЛИК №1 (0:15)</div>
+                    <div class="grid grid-cols-2 gap-3 font-mono">
+                      <div class="p-3 rounded-xl bg-white/5">
+                        <div class="text-2xl font-bold text-white">3,5 млн</div>
+                        <div class="text-[10px] text-sky-200/70">заинтересованных (8,39M всего)</div>
+                      </div>
+                      <div class="p-3 rounded-xl bg-white/5">
+                        <div class="text-2xl font-bold text-abyss-cyan">157%</div>
+                        <div class="text-[10px] text-sky-200/70">ср. просмотр 0:23 из 0:15</div>
+                      </div>
+                      <div class="p-3 rounded-xl bg-white/5">
+                        <div class="text-xl font-bold text-emerald-300">82,1%</div>
+                        <div class="text-[10px] text-sky-200/70">продолжили смотреть</div>
+                      </div>
+                      <div class="p-3 rounded-xl bg-white/5">
+                        <div class="text-xl font-bold text-amber-300">43,6K</div>
+                        <div class="text-[10px] text-sky-200/70">лайков · 1K репостов</div>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" onclick="openStatModal('repo-1')" class="w-full py-2.5 rounded-xl bg-abyss-cyan/20 hover:bg-abyss-cyan hover:text-slate-950 border border-abyss-cyan/40 font-mono text-xs font-bold text-abyss-cyan cursor-pointer transition-all">
+                    Открыть оригинальный скрин Studio ↗
+                  </button>
+                </div>
+
+                <div class="rounded-2xl bg-slate-950/80 border border-emerald-400/30 p-5 flex flex-col justify-between gap-4">
+                  <div>
+                    <div class="font-mono text-[11px] text-emerald-300 mb-2">YOUTUBE STUDIO · РОЛИК №2 (0:25)</div>
+                    <div class="grid grid-cols-2 gap-3 font-mono">
+                      <div class="p-3 rounded-xl bg-white/5">
+                        <div class="text-2xl font-bold text-white">4,58 млн</div>
+                        <div class="text-[10px] text-sky-200/70">19,4 тыс. часов просмотра</div>
+                      </div>
+                      <div class="p-3 rounded-xl bg-white/5">
+                        <div class="text-2xl font-bold text-emerald-300">97,2%</div>
+                        <div class="text-[10px] text-sky-200/70">всего 2,8% свайпнули</div>
+                      </div>
+                      <div class="p-3 rounded-xl bg-white/5">
+                        <div class="text-xl font-bold text-abyss-cyan">+9,4K</div>
+                        <div class="text-[10px] text-sky-200/70">новых подписчиков с 1 видео</div>
+                      </div>
+                      <div class="p-3 rounded-xl bg-white/5">
+                        <div class="text-xl font-bold text-amber-300">35,5K</div>
+                        <div class="text-[10px] text-sky-200/70">отметок «Нравится»</div>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" onclick="openStatModal('repo-2')" class="w-full py-2.5 rounded-xl bg-emerald-400/20 hover:bg-emerald-400 hover:text-slate-950 border border-emerald-400/40 font-mono text-xs font-bold text-emerald-300 cursor-pointer transition-all">
+                    Открыть оригинальный скрин Studio ↗
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- ФЛАГМАН №3: THESOUL PUBLISHING (ЧИСТЫЙ БЛОК БЕЗ ХВОСТА ПРО БОРИСОВА/УФАНЕТ) -->
+            <article class="ice-reveal ice-embedded rounded-[28px] p-5 sm:p-7 overflow-hidden">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1 rounded-xl bg-fuchsia-500/25 border border-fuchsia-400/45 font-mono text-[11px] font-bold text-fuchsia-200">THESOUL PUBLISHING</span>
+                    <span class="px-3 py-1 rounded-xl bg-white/10 border border-white/15 font-mono text-[11px] text-sky-100">МЕЖДУНАРОДНЫЙ МЕДИАХОЛДИНГ</span>
+                  </div>
+                  <h3 class="font-display font-bold text-xl sm:text-2xl text-white">
+                    Хиты на миллионы и системный продакшн
+                  </h3>
+                  <p class="text-xs sm:text-sm text-sky-100/80 leading-relaxed">
+                    Работа в одном из крупнейших мировых цифровых издательств на глобальную англоязычную аудиторию:
+                    создание вирусных сюжетов с нуля, адаптация форматов под алгоритмы YouTube и выпуск эталонных референсов для команды монтажа.
+                  </p>
+                  <div class="flex flex-wrap gap-2.5 pt-1">
+                    <a href="https://www.youtube.com/@LaLaLife" target="_blank" rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-fuchsia-500/25 hover:bg-fuchsia-500/40 border border-fuchsia-400/40 font-mono text-xs font-bold text-white transition-all">
+                      <span>Канал LaLaLife</span>
+                      <span>↗</span>
+                    </a>
+                    <span class="inline-flex items-center px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 font-mono text-[11px] text-sky-200">
+                      Tier-1 USA / Global Audience
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Визуальный блок ключевых достижений TheSoul -->
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+                  <div class="p-4 rounded-2xl bg-gradient-to-r from-fuchsia-500/20 to-sky-500/10 border border-fuchsia-300/30 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="font-mono text-[10px] text-fuchsia-200 uppercase">Хит на LaLaLife</div>
+                      <div class="font-display font-extrabold text-2xl text-white">5,3M</div>
+                    </div>
+                    <div class="text-right text-xs text-sky-100/75 max-w-[150px]">просмотров на одном ролике</div>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="font-mono text-[10px] text-abyss-cyan uppercase">Длинные Minecraft</div>
+                      <div class="font-display font-extrabold text-2xl text-white">700K+</div>
+                    </div>
+                    <div class="text-right text-xs text-sky-100/75 max-w-[150px]">устойчивые просмотры long-form</div>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="font-mono text-[10px] text-emerald-300 uppercase">Темп конвейера</div>
+                      <div class="font-display font-extrabold text-2xl text-white">50 / мес</div>
+                    </div>
+                    <div class="text-right text-xs text-sky-100/75 max-w-[150px]">рабочих референсов для продакшна</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           УРОВЕНЬ -200 М — ПОДВОДНАЯ ЧАСТЬ (БИЗНЕС, ВОРОНКИ, ТВ)
+           ===================================================== -->
+      <section id="level-200" class="relative z-20 py-20 sm:py-28">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="ice-reveal mb-10 sm:mb-12">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-abyss-cyan/15 border border-abyss-cyan/35 font-mono text-[11px] text-abyss-cyan mb-3">
+              <span>УРОВЕНЬ -200 М</span>
+              <span>·</span>
+              <span>БИЗНЕС, ВОРОНКИ И ШКОЛА ПРОДАКШНА</span>
+            </div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight">
+              Контент, который приносит деньги
+            </h2>
+            <p class="text-sm sm:text-base text-sky-100/75 mt-2 max-w-2xl">
+              Продюсирование каналов под продажи, западная премиальная аудитория на Smart TV, коммерческие ролики и фундамент в агентствах и на ТВ.
+            </p>
+          </div>
+
+          <div class="space-y-6">
+            <!-- СТРАНОТЕКА + LUXURY TRAVEL (RADISSON BLU MALDIVES) -->
+            <article class="ice-reveal ice-embedded rounded-[28px] p-5 sm:p-7 overflow-hidden">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7">
+                  <div class="relative aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-white/15 group cursor-pointer"
+                    onclick="openVideoModal('luxury-maldives')">
+                    <img src="https://i.ytimg.com/vi/u-1nkg08fBg/hqdefault.jpg" alt="24 Hours at Radisson Blu Maldives 4K"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#031424]/90 via-[#031424]/25 to-transparent"></div>
+                    <div class="absolute top-3 left-3 flex flex-wrap gap-2">
+                      <span class="px-2.5 py-1 rounded-lg bg-abyss-cyan text-slate-950 font-mono text-[10px] font-bold">190,3K ПРОСМОТРОВ</span>
+                      <span class="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-white/20 font-mono text-[10px] text-white">90,2% SMART TV</span>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                      <span class="w-14 h-14 rounded-full bg-abyss-cyan/95 group-hover:bg-white text-slate-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-all">
+                        <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      </span>
+                    </div>
+                    <div class="absolute bottom-3 left-3 right-3">
+                      <div class="font-display font-bold text-sm sm:text-base text-white">24 Hours at Radisson Blu Maldives [4K]</div>
+                      <div class="font-mono text-[10px] text-sky-200/85">Западная аудитория · 9,3 тыс. часов просмотра</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+                  <div>
+                    <div class="font-mono text-[11px] text-abyss-cyan mb-1.5">«СТРАНОТЕКА» & LUXURY TRAVEL</div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">×2 к продажам + 90,2% на Smart TV</h3>
+                    <p class="text-xs sm:text-sm text-sky-100/80 leading-relaxed">
+                      Продюсирование YouTube-канала турагентства «Странотека» дало <strong class="text-white">двукратный рост продаж</strong>.
+                      Параллельный 22-минутный 4K-выпуск на западный рынок набрал <strong class="text-white">190,3 тыс. просмотров</strong>,
+                      <strong class="text-white">94,3 тыс. уникальных зрителей</strong> и смотрится семьями на больших ТВ (коэффициент совместных просмотров <strong class="text-abyss-cyan">1,60</strong>).
+                    </p>
+                  </div>
+
+                  <!-- Кнопки аналитики и основного кейса «Странотеки» -->
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="openStatModal('luxury-1')"
+                      class="flex-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-abyss-cyan/20 border border-white/15 font-mono text-[11px] text-sky-100 cursor-pointer transition-all">
+                      Рост 190,3K ↗
+                    </button>
+                    <button type="button" onclick="openStatModal('luxury-2')"
+                      class="flex-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-abyss-cyan/20 border border-white/15 font-mono text-[11px] text-abyss-cyan cursor-pointer transition-all">
+                      Smart TV 90,2% ↗
+                    </button>
+                    <button type="button" onclick="openVideoModal('stranoteka-main')"
+                      class="w-full text-center px-3 py-2.5 rounded-xl bg-abyss-cyan/15 hover:bg-abyss-cyan/25 border border-abyss-cyan/30 font-mono text-[11px] font-semibold text-abyss-cyan cursor-pointer transition-all">
+                      Кейс турагентства «Странотека» (×2 к продажам) ▶
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- СЕТКА: COFFEE LIKE + ГОВОРЯЩАЯ ГОЛОВА -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Coffee Like -->
+              <article class="ice-reveal ice-embedded rounded-[24px] overflow-hidden flex flex-col group cursor-pointer"
+                onclick="openVideoModal('coffeelike')">
+                <div class="relative aspect-video overflow-hidden bg-gradient-to-br from-[#1f120b] via-[#361c0f] to-[#0a0f18]">
+                  <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,155,70,0.32),transparent_65%)]"></div>
+                  <div class="relative z-10 h-full flex flex-col items-center justify-center p-5 text-center">
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/40 font-mono text-[10px] text-amber-200 mb-3">КОММЕРЧЕСКИЙ ПРОДАКШН</span>
+                    <span class="w-12 h-12 rounded-full bg-amber-400 group-hover:bg-white text-slate-950 flex items-center justify-center shadow-lg group-hover:scale-110 transition-all mb-2.5">
+                      <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </span>
+                    <div class="font-display font-bold text-base text-white">Coffee Like</div>
+                  </div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white mb-1.5">Рекламный ролик для Coffee Like</h3>
+                    <p class="text-xs sm:text-sm text-sky-100/75 leading-relaxed">
+                      Полный цикл коммерческого видеопроизводства силами собственного агентства в Уфе: сценарий, свет, съёмка, грейдинг и динамичный саунд-дизайн.
+                    </p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-white/10 font-mono text-[11px] text-sky-200/80 flex justify-between">
+                    <span>Full Production</span>
+                    <span class="text-amber-300">Смотреть ролик →</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Формат «Говорящая голова» -->
+              <article class="ice-reveal ice-embedded rounded-[24px] overflow-hidden flex flex-col group cursor-pointer"
+                onclick="openVideoModal('talking-head')">
+                <div class="relative aspect-video overflow-hidden bg-slate-950">
+                  <img src="https://i.ytimg.com/vi/zzTe-yrCPo4/hqdefault.jpg" alt="Экспертный формат — говорящая голова"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#031424] via-[#031424]/30 to-transparent"></div>
+                  <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-sky-500/85 text-white font-mono text-[10px] font-bold">
+                    ЭКСПЕРТНЫЙ БРЕНД
+                  </div>
+                  <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="w-12 h-12 rounded-full bg-abyss-cyan/95 group-hover:bg-white text-slate-950 flex items-center justify-center shadow-lg group-hover:scale-110 transition-all">
+                      <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </span>
+                  </div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white mb-1.5">Формат «Говорящая голова»</h3>
+                    <p class="text-xs sm:text-sm text-sky-100/75 leading-relaxed">
+                      Продвижение бизнеса через экспертное видео: выверенная структура смыслов, аккуратная графика, ритмическая чистка пауз и визуальные якоря.
+                    </p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-white/10 font-mono text-[11px] text-sky-200/80 flex justify-between">
+                    <span>Монтаж & Графика</span>
+                    <span class="text-abyss-cyan">Смотреть видео →</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- ОТДЕЛЬНАЯ ПОЛКА: ШКОЛА ПРОДАКШНА (БОРИСОВ И СУЛТАНОВ + ТВ УФАНЕТ) -->
+            <div class="ice-reveal ice-embedded rounded-[24px] p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="font-mono text-[11px] text-abyss-cyan uppercase tracking-wider">Школа продакшена · Фундамент</span>
+                <span class="font-mono text-[11px] text-sky-200/65">Агентство & Федеральное ТВ</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-950/55 border border-white/10">
+                  <div class="font-display font-bold text-base text-white mb-1">Агентство «Борисов и Султанов»</div>
+                  <p class="text-xs sm:text-sm text-sky-100/75 leading-relaxed">
+                    Системная агентская школа: работа с крупными коммерческими брифами, стандартами качества, командной сдачей проектов и продюсерской дисциплиной.
+                  </p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-950/55 border border-white/10 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="font-display font-bold text-base text-white mb-1">Телевидение «Уфанет» («Живи Активно»)</div>
+                    <p class="text-xs sm:text-sm text-sky-100/75 leading-relaxed">
+                      Эфирный монтаж передач для сети всероссийских телеканалов в жёстких вещательных дедлайнах и технических регламентах.
+                    </p>
+                  </div>
+                  <div>
+                    <button type="button" onclick="openVideoModal('ufanet-tv')"
+                      class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-abyss-cyan/15 hover:bg-abyss-cyan hover:text-slate-950 border border-abyss-cyan/35 font-mono text-[11px] font-bold text-abyss-cyan cursor-pointer transition-all">
+                      <span>Смотреть выпуск «Живи Активно»</span>
+                      <span>▶</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           УРОВЕНЬ -600 М — ГЛУБИНА (РЕЖИССУРА, КИНО И ФОРМАТЫ)
+           ===================================================== -->
+      <section id="level-600" class="relative z-20 py-20 sm:py-28">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="ice-reveal mb-10 sm:mb-12 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-abyss-cyan/15 border border-abyss-cyan/35 font-mono text-[11px] text-abyss-cyan mb-3">
+                <span>УРОВЕНЬ -600 М</span>
+                <span>·</span>
+                <span>РЕЖИССУРА, КИНО И СМЫСЛЫ</span>
+              </div>
+              <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight">
+                Драматургия и разные жанры
+              </h2>
+              <p class="text-sm sm:text-base text-sky-100/75 mt-2 max-w-2xl">
+                Опыт заместителя ведущего режиссёра республики, документальное кино, социальные истории и 17 развлекательных YouTube-каналов.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Документальный фильм про композитора «Вселенная Лейлы» -->
+            <article class="ice-reveal ice-embedded rounded-[24px] overflow-hidden flex flex-col justify-between group cursor-pointer"
+              onclick="openVideoModal('leila-doc')">
+              <div class="relative aspect-video overflow-hidden bg-gradient-to-br from-[#071f36] via-[#0a2d4c] to-[#03101d]">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(56,232,255,0.28),transparent_62%)]"></div>
+                <div class="absolute inset-0 opacity-20" style="background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 1px, transparent 1px, transparent 22px);"></div>
+                <div class="relative z-10 h-full flex flex-col items-center justify-center p-5 text-center">
+                  <span class="px-2.5 py-1 rounded-lg bg-sky-400/20 border border-sky-300/35 font-mono text-[10px] text-sky-100 mb-3">ДОКУМЕНТАЛЬНОЕ КИНО · ЯНДЕКС.ДИСК</span>
+                  <span class="w-12 h-12 rounded-full bg-abyss-cyan/95 group-hover:bg-white text-[#031424] flex items-center justify-center shadow-lg group-hover:scale-110 transition-all">
+                    <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="relative z-10 p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-bold text-lg text-white mb-1.5">Фильм про композитора «Вселенная Лейлы»</h3>
+                  <p class="text-xs sm:text-sm text-sky-100/75 leading-relaxed">
+                    Документальный фильм о композиторе с фокусом на драматургию, музыкальный ритм живой истории и эмоциональное вовлечение зрителя.
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-white/10 font-mono text-[11px] text-sky-200/80 flex justify-between">
+                  <span>Режиссура & Постпродакшн</span>
+                  <span class="text-abyss-cyan">Смотреть фильм →</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Социальный проект про приют для детей-сирот -->
+            <article class="ice-reveal ice-embedded rounded-[24px] overflow-hidden flex flex-col justify-between group cursor-pointer"
+              onclick="openVideoModal('shelter-doc')">
+              <div class="relative aspect-video overflow-hidden bg-slate-950">
+                <img src="https://i.ytimg.com/vi/UTT1MNtrufs/hqdefault.jpg" alt="Социальный проект про приют для детей-сирот"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#031424] via-[#031424]/25 to-transparent"></div>
+                <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-emerald-400/90 text-[#031424] font-mono text-[10px] font-bold">
+                  СОЦИАЛЬНЫЙ ПРОЕКТ · С 03:27
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span class="w-12 h-12 rounded-full bg-abyss-cyan/95 group-hover:bg-white text-[#031424] flex items-center justify-center shadow-lg group-hover:scale-110 transition-all">
+                    <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="relative z-10 p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-bold text-lg text-white mb-1.5">Приют для детей-сирот</h3>
+                  <p class="text-xs sm:text-sm text-sky-100/75 leading-relaxed">
+                    Чуткий социальный проект о детях-сиротах без манипуляций и шаблонов: съёмка, искренние интервью, музыкальная драматургия и бережный монтаж.
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-white/10 font-mono text-[11px] text-sky-200/80 flex justify-between">
+                  <span>Съёмка & Монтаж</span>
+                  <span class="text-abyss-cyan">Смотреть с 03:27 →</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- VTuber формат -->
+            <article class="ice-reveal ice-embedded rounded-[24px] overflow-hidden flex flex-col justify-between group cursor-pointer"
+              onclick="openVideoModal('vtuber')">
+              <div class="relative aspect-video overflow-hidden bg-slate-950">
+                <img src="https://i.ytimg.com/vi/1y2_Qmru26o/hqdefault.jpg" alt="Работа с Витубером (VTuber)"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#031424] via-[#031424]/25 to-transparent"></div>
+                <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-fuchsia-500/85 text-white font-mono text-[10px] font-bold">
+                  VTUBER & MOTION
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span class="w-12 h-12 rounded-full bg-abyss-cyan/95 group-hover:bg-white text-[#031424] flex items-center justify-center shadow-lg group-hover:scale-110 transition-all">
+                    <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="relative z-10 p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-bold text-lg text-white mb-1.5">Продакшн с виртуальным аватаром</h3>
+                  <p class="text-xs sm:text-sm text-sky-100/75 leading-relaxed">
+                    Динамичный монтаж, моушн-графика, работа с темпом цифровой подачи и визуальная упаковка для молодой гейминг-аудитории.
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-white/10 font-mono text-[11px] text-sky-200/80 flex justify-between">
+                  <span>Motion & VFX</span>
+                  <span class="text-abyss-cyan">Смотреть видео →</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Монтаж для YouTube-блогера -->
+            <article class="ice-reveal ice-embedded rounded-[24px] overflow-hidden flex flex-col justify-between group cursor-pointer"
+              onclick="openVideoModal('blogger-edit')">
+              <div class="relative aspect-video overflow-hidden bg-slate-950">
+                <img src="https://i.ytimg.com/vi/YMcrmFvJ8xU/hqdefault.jpg" alt="Развлекательный YouTube-монтаж для блогера"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#031424] via-[#031424]/25 to-transparent"></div>
+                <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-amber-400/90 text-[#180d04] font-mono text-[10px] font-bold">
+                  YOUTUBE-БЛОГЕРЫ
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span class="w-12 h-12 rounded-full bg-abyss-cyan/95 group-hover:bg-white text-[#031424] flex items-center justify-center shadow-lg group-hover:scale-110 transition-all">
+                    <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                </div>
+              </div>
+              <div class="relative z-10 p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-bold text-lg text-white mb-1.5">Развлекательный YouTube-монтаж</h3>
+                  <p class="text-xs sm:text-sm text-sky-100/75 leading-relaxed">
+                    Сотрудничество с 17 блогерами (8M+ суммарной аудитории), тестирование 200+ монтажёров и личное обучение 10 специалистов.
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-white/10 font-mono text-[11px] text-sky-200/80 flex justify-between">
+                  <span>Продюсирование & Монтаж</span>
+                  <span class="text-abyss-cyan">Смотреть видео →</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           УРОВЕНЬ -1500 М — ПОДВОДНЫЙ ВУЛКАН / МАГМА, AI И КОНТАКТЫ
+           ===================================================== -->
+      <section id="level-1500" class="relative z-20 pt-24 pb-20 sm:pt-32 sm:pb-24 overflow-hidden">
+        <!-- Фоновая текстура подводного жерла вулкана -->
+        <div class="pointer-events-none absolute inset-0 z-0">
+          <img src="assets/magma-bg.jpg" alt=""
+            class="w-full h-full object-cover object-bottom opacity-60 mix-blend-lighten"
+            onerror="this.style.display='none';" />
+          <!-- Мягкий верхний переход из бездны -->
+          <div class="absolute inset-0 bg-gradient-to-b from-[#020b16] via-transparent to-[#1d0702]/90"></div>
+          <!-- Нижнее геотермальное зарево -->
+          <div class="absolute inset-x-0 bottom-0 h-80 bg-[radial-gradient(ellipse_at_bottom,rgba(255,96,24,0.48),rgba(255,60,10,0.12)_55%,transparent_80%)]"></div>
+        </div>
+
+        <!-- ПРОЦЕДУРНЫЙ CANVAS ПЫЛАЮЩЕГО ПЛАМЕНИ, ИСКР И ТЕРМАЛЬНОГО КИПЕНИЯ -->
+        <canvas id="magma-fire-canvas" class="pointer-events-none absolute inset-0 w-full h-full z-10"></canvas>
+
+        <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Заголовок дна -->
+          <div class="ice-reveal text-center max-w-3xl mx-auto mb-12">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/20 border border-orange-400/45 font-mono text-[11px] text-orange-300 mb-4">
+              <span class="w-2 h-2 rounded-full bg-orange-400 animate-ping"></span>
+              <span>-1500 М · ПОДВОДНОЕ ЖЕРЛО · +340°C</span>
+            </div>
+            <h2 class="font-display font-black text-3xl sm:text-5xl text-white tracking-tight">
+              Ядро, где кипит работа
+            </h2>
+            <p class="text-sm sm:text-base text-orange-100/80 mt-3 leading-relaxed">
+              На самой глубине холодный расчёт встречает горячую производственную мощность: собственное агентство в Уфе и автономный AI-видеопродакшн нового поколения.
+            </p>
+          </div>
+
+          <!-- Два главных блока машинного отделения -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+            <!-- Автономный AI-видеопродакшн -->
+            <div class="ice-reveal magma-card lg:col-span-7 rounded-[28px] p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div>
+                <div class="font-mono text-[11px] text-orange-300 uppercase tracking-wider mb-2">AI-Завод & Пайплайны</div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-3">Автономный AI-видеопродакшн</h3>
+                <p class="text-xs sm:text-sm text-orange-50/80 leading-relaxed mb-5">
+                  Внедряю генеративные нейросети в реальные коммерческие и YouTube-пайплайны: ускоряю препродакшн, визуальные концепты, генерацию сцен и вариативные тесты креативов без потери качества картинки.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-xl bg-orange-500/20 border border-orange-400/35 font-mono text-xs text-orange-200">Google AI</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-orange-500/20 border border-orange-400/35 font-mono text-xs text-orange-200">Gemini</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-orange-500/20 border border-orange-400/35 font-mono text-xs text-orange-200">Antigravity</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-amber-400/15 border border-amber-300/35 font-mono text-xs text-amber-200">Seedance</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-amber-400/15 border border-amber-300/35 font-mono text-xs text-amber-200">Kling</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-amber-400/15 border border-amber-300/35 font-mono text-xs text-amber-200">Nano Banana</span>
+                </div>
+              </div>
+              <div class="pt-4 border-t border-orange-400/20 flex items-center justify-between font-mono text-xs text-orange-200/85">
+                <span>Скорость ×5 при сохранении кинокачества</span>
+                <span class="text-orange-400 font-bold">24/7 ACTIVE</span>
+              </div>
+            </div>
+
+            <!-- Собственное агентство и парк техники -->
+            <div class="ice-reveal magma-card lg:col-span-5 rounded-[28px] p-6 sm:p-8 flex flex-col justify-between gap-5">
+              <div>
+                <div class="font-mono text-[11px] text-amber-300 uppercase tracking-wider mb-2">Офлайн-база · Уфа</div>
+                <h3 class="font-display font-bold text-xl text-white mb-3">Агентство и парк техники</h3>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-orange-50/80">
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-orange-400 mt-0.5">◆</span>
+                    <span>Собственный студийный парк: кинокамеры Sony, звук DJI Mic 2 / Shure, свет, карбоновые риги и мобильный флагман vivo ZEISS.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-orange-400 mt-0.5">◆</span>
+                    <span>Опыт найма, тестирования 200+ монтажёров и постановки производственного конвейера под ключ.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-orange-400 mt-0.5">◆</span>
+                    <span>Работаю удалённо с проектами по всему миру и очно на съёмках в Уфе / выездных продакшнах.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Финальный блок контактов -->
+          <div class="ice-reveal magma-card rounded-[28px] p-6 sm:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div>
+                <div class="font-mono text-[11px] text-orange-300 uppercase mb-1">Прямая связь без посредников</div>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">Обсудим ваш проект?</h3>
+                <p class="text-xs sm:text-sm text-orange-100/75 mt-1.5 max-w-lg">
+                  Напишите в Telegram — отвечу лично, разберём задачу, метрики и соберём сильную концепцию.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="https://t.me/omnigrox" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2.5 px-6 py-4 rounded-2xl bg-gradient-to-r from-magma-orange to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white font-display font-bold text-xs sm:text-sm shadow-[0_12px_32px_rgba(255,92,26,0.45)] transition-all">
+                  <span>Написать @omnigrox</span>
+                  <span>↗</span>
+                </a>
+                <button type="button" onclick="copyToClipboard('@omnigrox', 'Ник @omnigrox скопирован')"
+                  class="px-4 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 font-mono text-xs text-white cursor-pointer transition-all">
+                  Копировать @omnigrox
+                </button>
+              </div>
+            </div>
+
+            <!-- Кнопка всплытия наверх с резким выбросом пузырьков -->
+            <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="font-mono text-[11px] text-orange-100/60">
+                © 2026 Артём Иванов · Видеопродакшн & AI
+              </div>
+              <button type="button" onclick="scrollToSection('level-0', 'up')"
+                class="group inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-abyss-cyan/15 hover:bg-abyss-cyan hover:text-slate-950 border border-abyss-cyan/40 font-mono text-xs font-bold text-abyss-cyan cursor-pointer transition-all">
+                <span class="group-hover:-translate-y-0.5 transition-transform">↑</span>
+                <span>Всплыть на поверхность (0 м)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       МОДАЛЬНОЕ ОКНО №1: УМНЫЙ ВИДЕОПЛЕЕР (БЕЗ ОШИБКИ 153)
+       ========================================================= -->
+  <div id="video-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/88 backdrop-blur-md">
+    <div class="relative w-full max-w-4xl rounded-[26px] bg-[#041423] border border-abyss-cyan/30 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <!-- Шапка модалки -->
+      <div class="flex items-start justify-between gap-4 px-5 py-4 border-b border-white/10 bg-[#03101d]">
+        <div>
+          <div id="vm-badge" class="font-mono text-[10px] uppercase tracking-wider text-abyss-cyan mb-1">КЕЙС</div>
+          <h3 id="vm-title" class="font-display font-bold text-base sm:text-lg text-white leading-snug">Название ролика</h3>
+        </div>
+        <button type="button" onclick="closeVideoModal()"
+          class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors shrink-0"
+          aria-label="Закрыть окно">
+          ✕
+        </button>
+      </div>
+
+      <!-- Сцена плеера -->
+      <div id="vm-stage" class="relative w-full aspect-video bg-black overflow-hidden shrink-0"></div>
+
+      <!-- Подвал модалки -->
+      <div class="px-5 py-4 bg-[#03101d] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 overflow-y-auto">
+        <p id="vm-desc" class="text-xs sm:text-sm text-sky-100/80 leading-relaxed max-w-2xl"></p>
+        <div id="vm-actions" class="flex flex-wrap items-center gap-2 shrink-0"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       МОДАЛЬНОЕ ОКНО №2: СКРИНШОТЫ YOUTUBE STUDIO
+       ========================================================= -->
+  <div id="stat-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/90 backdrop-blur-md">
+    <div class="relative w-full max-w-5xl rounded-[26px] bg-[#041423] border border-abyss-cyan/35 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="flex items-center justify-between gap-4 px-5 py-4 border-b border-white/10 bg-[#03101d]">
+        <div>
+          <div id="sm-badge" class="font-mono text-[10px] uppercase tracking-wider text-emerald-300 mb-0.5">YOUTUBE STUDIO</div>
+          <h3 id="sm-title" class="font-display font-bold text-base sm:text-lg text-white">Аналитика</h3>
+        </div>
+        <button type="button" onclick="closeStatModal()"
+          class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors"
+          aria-label="Закрыть аналитику">
+          ✕
+        </button>
+      </div>
+      <div id="sm-body" class="p-4 sm:p-6 overflow-y-auto bg-[#020a13]"></div>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление (вместо alert) -->
+  <div id="toast-box" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-3 transition-all duration-300">
+    <div id="toast-text" class="px-4 py-2.5 rounded-xl bg-slate-950/95 border border-abyss-cyan/45 text-white font-mono text-xs shadow-2xl"></div>
+  </div>
+
+  <!-- =========================================================
+       ОСНОВНОЙ СКРИПТ: ВИДЕО, АНАЛИТИКА, ПАРАЛЛАКС, ПУЗЫРЬКИ, ОГОНЬ
+       ========================================================= -->
+  <script>
+    (function initPortfolioApp() {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. КАТАЛОГ ВИДЕО И РЕАЛЬНЫХ ССЫЛОК
+         --------------------------------------------------------- */
+      const VIDEO_CATALOG = {
+        'maslennikov-main': {
+          type: 'youtube',
+          ytId: 'HRK03YatnTs',
+          badge: 'Хедлайнер №1 · Дима Масленников · 16:9',
+          title: '«24 часа я Мистер Бист» — Челлендж в магазине техники',
+          desc: 'Одна из трёх параллельных историй масштабного выпуска: подписчики соревнуются, кто больше унесёт из магазина техники за 1 минуту, а Дима оплачивает чек. Фрагмент смонтирован мной целиком.'
+        },
+        'maslennikov-vertical': {
+          type: 'local-or-gdrive',
+          localSrc: 'assets/maslennikov-vertical.mp4',
+          gdriveId: '1gfn1iJUH0HCtGzzIVvKBsWi_4GhLnCHU',
+          badge: 'Хедлайнер №1 · Дима Масленников · 9:16',
+          title: 'Вертикальный анонс последнего ролика с любимой машиной Димы',
+          desc: 'Мини-сюжет и эмоциональный анонс прощального выпуска с одной из самых любимых машин Димы Масленникова. Целиком мой продакшн.'
+        },
+        'repo-1': {
+          type: 'youtube',
+          ytId: 'cVA4CcjOB-s',
+          badge: 'Стартап REPO · 8,39M просмотров · 157% удержание',
+          title: 'REPO karaoke Brainrot OMG EPIC Explosion',
+          desc: '3,5 млн заинтересованных просмотров, 82,1% зрителей продолжили смотреть, средний просмотр 0:23 при длительности ролика 0:15 (157% удержания), 43,6 тыс. лайков.'
+        },
+        'repo-2': {
+          type: 'youtube',
+          ytId: 'LwHmUInowTo',
+          badge: 'Стартап REPO · 4,58M просмотров · 97,2% досмотр',
+          title: 'REPO Brainrot Gods Horror',
+          desc: 'Аномальная реакция зрителей: 97,2% продолжили смотреть (лишь 2,8% свайпов), 19,4 тыс. часов просмотра и +9,4 тыс. новых подписчиков с одного 25-секундного ролика.'
+        },
+        'luxury-maldives': {
+          type: 'youtube',
+          ytId: 'u-1nkg08fBg',
+          badge: 'Странотека / Luxury Travel · 190,3K просмотров',
+          title: '24 Hours at Radisson Blu Maldives [4K]',
+          desc: 'Вторичный проект на западную аудиторию: 190,3 тыс. просмотров, 9,3 тыс. часов просмотра и 90,2% трафика на Smart TV с коэффициентом совместных просмотров 1,60.'
+        },
+        'stranoteka-main': {
+          type: 'youtube',
+          ytId: '5vSRInnvWSg',
+          badge: 'Странотека · ×2 к продажам',
+          title: 'Продюсирование YouTube-канала турагентства «Странотека»',
+          desc: 'Полный цикл контент-маркетинга и продюсирования канала компании: аналитика, сценарии, упаковка спикеров и рост продаж с видеоконтента в 2 раза.'
+        },
+        'coffeelike': {
+          type: 'local-or-gdrive',
+          localSrc: 'assets/coffeelike.mp4',
+          gdriveId: '1NiY7NXfiuz1gXYHwet39eQnmv_7iwFSI',
+          badge: 'Коммерческий продакшн · Уфа',
+          title: 'Рекламный ролик для сети Coffee Like',
+          desc: 'Коммерческое партнёрство собственного контент-агентства: полный цикл от концепции и съёмки до финального грейдинга и саунд-дизайна.'
+        },
+        'talking-head': {
+          type: 'youtube',
+          ytId: 'zzTe-yrCPo4',
+          badge: 'Бизнес-формат · Личный бренд',
+          title: 'Экспертный формат «Говорящая голова»',
+          desc: 'Ролик для компании, продвигающей бренд через соцсети: динамическая структура речи, графика и визуальные якоря для удержания деловой аудитории.'
+        },
+        'ufanet-tv': {
+          type: 'youtube',
+          ytId: '-hibr8kGO8c',
+          backupUrl: 'https://disk.yandex.ru/d/s7Pmx3eD1hH0kQ',
+          backupLabel: 'Открыть на Яндекс.Диске ↗',
+          badge: 'ТВ «Уфанет» · Телеканал «Живи Активно»',
+          title: 'Скандинавская ходьба 2.0 с телеканалом «Живи Активно» (Занятие 4)',
+          desc: 'Одна из множества передач, смонтированных для сети всероссийских телеканалов в жёстких эфирных дедлайнах.'
+        },
+        'leila-doc': {
+          type: 'external-video',
+          externalUrl: 'https://disk.yandex.ru/i/cnVS3PEPT0qhAQ',
+          ctaLabel: 'Смотреть фильм на Яндекс.Диске ↗',
+          badge: 'Документальное кино · -600 м',
+          title: 'Фильм про композитора «Вселенная Лейлы»',
+          desc: 'Авторская режиссура монтажа, драматургия и глубокая работа со звуком. Фильм размещён в оригинальном качестве на Яндекс.Диске.'
+        },
+        'shelter-doc': {
+          type: 'youtube',
+          ytId: 'UTT1MNtrufs',
+          start: 207,
+          badge: 'Социальный проект · -600 м · с 03:27',
+          title: 'Социальный проект про приют для детей-сирот',
+          desc: 'Бережная документальная история о детях-сиротах: съёмка, интервью, музыкальная драматургия и монтаж. Ролик открывается сразу с нужного фрагмента (03:27).'
+        },
+        'vtuber': {
+          type: 'youtube',
+          ytId: '1y2_Qmru26o',
+          badge: 'VTuber & Motion · -600 м',
+          title: 'Продакшн с виртуальным аватаром (VTuber)',
+          desc: 'Моушн-графика, динамичный ритм и упаковка под молодую цифровую аудиторию.'
+        },
+        'blogger-edit': {
+          type: 'youtube',
+          ytId: 'YMcrmFvJ8xU',
+          badge: 'Частная практика · 17 блогеров',
+          title: 'Развлекательный YouTube-монтаж для блогера',
+          desc: 'Сотрудничество с 17 блогерами (8M+ подписчиков), продюсирование, SEO-оптимизация и постановка монтажного конвейера.'
+        }
+      };
+
+      /* ---------------------------------------------------------
+         2. КАТАЛОГ СКРИНШОТОВ YOUTUBE STUDIO
+         --------------------------------------------------------- */
+      const STAT_CATALOG = {
+        'repo-1': {
+          assetKey: 'stat-repo-1',
+          src: 'assets/stat-repo-1.png',
+          badge: 'YouTube Studio · REPO Shorts №1',
+          title: 'REPO karaoke Brainrot — 3,5M заинтересованных и 157% удержания',
+          metrics: [
+            { label: 'Заинтересованные просмотры', value: '3,5 млн', note: '8,39 млн общих просмотров' },
+            { label: 'Средний % просмотра', value: '157%', note: '0:23 при длине ролика 0:15' },
+            { label: 'Продолжили смотреть', value: '82,1%', note: 'против 17,9% свайпов' },
+            { label: 'Лайки / Репосты', value: '43,6K / 1K', note: 'высокая виральность' }
+          ]
+        },
+        'repo-2': {
+          assetKey: 'stat-repo-2',
+          src: 'assets/stat-repo-2.png',
+          badge: 'YouTube Studio · REPO Shorts №2',
+          title: 'REPO Brainrot Gods Horror — 97,2% продолжили смотреть',
+          metrics: [
+            { label: 'Просмотры', value: '4,58 млн', note: '19,4 тыс. часов просмотра' },
+            { label: 'Продолжили смотреть', value: '97,2%', note: 'всего 2,8% не стали смотреть' },
+            { label: 'Подписчики с видео', value: '+9,4 тыс.', note: 'с одного 25-сек. ролика' },
+            { label: 'Отметки «Нравится»', value: '35,5 тыс.', note: 'стабильный органический хвост' }
+          ]
+        },
+        'luxury-1': {
+          assetKey: 'stat-luxury-1',
+          src: 'assets/stat-luxury-1.png',
+          badge: 'YouTube Studio · Luxury Travel',
+          title: 'Radisson Blu Maldives [4K] — 190,3 тыс. просмотров и органический рост',
+          metrics: [
+            { label: 'Просмотры', value: '190,3 тыс.', note: 'ролик продолжает набирать' },
+            { label: 'За последние 48 часов', value: '3 998', note: '3,7 тыс. из рекомендаций' },
+            { label: 'Время просмотра', value: '9,3 тыс. ч', note: 'длина выпуска 22:16' },
+            { label: 'Подписчики', value: '+213', note: 'целевая премиум-аудитория' }
+          ]
+        },
+        'luxury-2': {
+          assetKey: 'stat-luxury-2',
+          src: 'assets/stat-luxury-2.png',
+          badge: 'YouTube Studio · Устройства и аудитория',
+          title: 'Radisson Blu Maldives [4K] — 90,2% просмотров на Smart TV',
+          metrics: [
+            { label: 'Телевизор (Smart TV)', value: '90,2%', note: 'коэф. совместных просмотров 1,60' },
+            { label: 'Уникальные зрители', value: '94,3 тыс.', note: 'высокий возврат к ролику' },
+            { label: 'Компьютер / Моб.', value: '4,1% / 3,8%', note: 'домашний семейный просмотр' },
+            { label: 'Англ. субтитры', value: '37,9%', note: 'глобальный западный рынок' }
+          ]
+        }
+      };
+
+      /* ---------------------------------------------------------
+         3. ТОСТ-УВЕДОМЛЕНИЯ И КОПИРОВАНИЕ (БЕЗ ALERT)
+         --------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(message) {
+        const box = document.getElementById('toast-box');
+        const text = document.getElementById('toast-text');
+        if (!box || !text) return;
+        text.textContent = message;
+        box.classList.remove('opacity-0', 'translate-y-3');
+        box.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.add('opacity-0', 'translate-y-3');
+          box.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      function copyToClipboard(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg || 'Скопировано в буфер обмена');
+        } catch (err) {
+          showToast('Не удалось скопировать: ' + text);
+        }
+      }
+
+      /* ---------------------------------------------------------
+         4. ПЕРЕКЛЮЧАТЕЛЬ ВКЛАДОК В КАРТОЧКАХ
+         --------------------------------------------------------- */
+      function switchCardTab(group, targetTab) {
+        document.querySelectorAll(`[data-tab-group="${group}"]`).forEach((btn) => {
+          const isActive = btn.getAttribute('data-tab') === targetTab;
+          btn.classList.toggle('bg-abyss-cyan', isActive);
+          btn.classList.toggle('text-slate-950', isActive);
+          btn.classList.toggle('font-bold', isActive);
+          btn.classList.toggle('text-sky-100/80', !isActive);
+        });
+        document.querySelectorAll(`[data-tab-panel^="${group}:"]`).forEach((panel) => {
+          const panelName = panel.getAttribute('data-tab-panel').split(':')[1];
+          panel.classList.toggle('hidden', panelName !== targetTab);
+        });
+        refreshLayoutMetrics();
+      }
+
+      /* ---------------------------------------------------------
+         5. УМНЫЙ ВИДЕОПЛЕЕР (YOUTUBE + LOCAL MP4 / GOOGLE DRIVE + YANDEX)
+         --------------------------------------------------------- */
+      function mountGdriveFallback(stageEl, gdriveId, title) {
+        if (!stageEl || stageEl.dataset.mountedGdrive === gdriveId) return;
+        stageEl.dataset.mountedGdrive = gdriveId;
+        const embedUrl = `https://drive.google.com/file/d/${gdriveId}/preview`;
+        stageEl.innerHTML = `
+          <iframe class="w-full h-full border-0 bg-black"
+            src="${embedUrl}"
+            allow="autoplay; fullscreen"
+            allowfullscreen
+            title="${title}">
+          </iframe>
+        `;
+      }
+
+      function openVideoModal(key) {
+        const v = VIDEO_CATALOG[key];
+        const modal = document.getElementById('video-modal');
+        const badgeEl = document.getElementById('vm-badge');
+        const titleEl = document.getElementById('vm-title');
+        const descEl = document.getElementById('vm-desc');
+        const stageEl = document.getElementById('vm-stage');
+        const actionsEl = document.getElementById('vm-actions');
+
+        if (!v || !modal || !stageEl) return;
+
+        badgeEl.textContent = v.badge || 'КЕЙС';
+        titleEl.textContent = v.title || '';
+        descEl.textContent = v.desc || '';
+        delete stageEl.dataset.mountedGdrive;
+
+        if (v.type === 'youtube') {
+          const startSec = Number(v.start) || 0;
+          const ytUrl = `https://www.youtube.com/watch?v=${v.ytId}${startSec ? `&t=${startSec}s` : ''}`;
+          const startLabel = startSec
+            ? `Старт с ${Math.floor(startSec / 60)}:${String(startSec % 60).padStart(2, '0')} · `
+            : '';
+
+          stageEl.innerHTML = `
+            <div class="relative w-full h-full flex items-center justify-center bg-black">
+              <img src="https://i.ytimg.com/vi/${v.ytId}/hqdefault.jpg" alt="${v.title}" class="w-full h-full object-cover opacity-55" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/30"></div>
+              <div class="relative z-10 text-center p-5 max-w-md space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 font-mono text-[10px] text-sky-100">
+                  ${startLabel}Защита от ошибки YouTube 153
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                  <a href="${ytUrl}" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-magma-orange hover:bg-orange-500 text-white font-bold text-xs sm:text-sm shadow-xl transition-all">
+                    <span>Смотреть на YouTube</span>
+                    <span>↗</span>
+                  </a>
+                  <button type="button" onclick="loadYouTubeInline('${v.ytId}', ${startSec})"
+                    class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm cursor-pointer transition-all">
+                    <span>Встроить плеер здесь ▶</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          actionsEl.innerHTML = `
+            ${v.backupUrl ? `
+              <a href="${v.backupUrl}" target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs">
+                ${v.backupLabel || 'Резервная ссылка ↗'}
+              </a>
+            ` : ''}
+            <a href="${ytUrl}" target="_blank" rel="noopener noreferrer"
+              class="px-4 py-2 rounded-xl bg-abyss-cyan text-[#041624] font-bold text-xs">
+              Открыть на YouTube ↗
+            </a>
+          `;
+        } else if (v.type === 'local-or-gdrive') {
+          const driveViewUrl = `https://drive.google.com/file/d/${v.gdriveId}/view`;
+
+          stageEl.innerHTML = '';
+          const vid = document.createElement('video');
+          vid.className = 'w-full h-full object-contain bg-black';
+          vid.controls = true;
+          vid.autoplay = true;
+          vid.playsInline = true;
+          vid.src = v.localSrc;
+          vid.onerror = function () {
+            mountGdriveFallback(stageEl, v.gdriveId, v.title);
+          };
+          stageEl.appendChild(vid);
+
+          actionsEl.innerHTML = `
+            <a href="${driveViewUrl}" target="_blank" rel="noopener noreferrer"
+              class="px-4 py-2 rounded-xl bg-abyss-cyan text-[#041624] font-bold text-xs">
+              Открыть на Google Диске ↗
+            </a>
+          `;
+        } else {
+          const ctaText = v.ctaLabel || 'Смотреть видео ↗';
+          stageEl.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#061e33] to-[#020a14]">
+              <div class="w-16 h-16 rounded-2xl bg-abyss-cyan/15 border border-abyss-cyan/35 flex items-center justify-center text-abyss-cyan text-2xl mb-4">▶</div>
+              <div class="font-display font-bold text-base sm:text-xl text-white mb-2">${v.title}</div>
+              <p class="text-xs sm:text-sm text-sky-100/70 max-w-md mb-5">${v.desc}</p>
+              <a href="${v.externalUrl}" target="_blank" rel="noopener noreferrer"
+                class="px-5 py-3 rounded-xl bg-abyss-cyan text-[#041624] font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/20">
+                ${ctaText}
+              </a>
+            </div>
+          `;
+          actionsEl.innerHTML = `
+            <a href="${v.externalUrl}" target="_blank" rel="noopener noreferrer"
+              class="px-4 py-2 rounded-xl bg-abyss-cyan text-[#041624] font-bold text-xs">
+              ${ctaText}
+            </a>
+          `;
+        }
+
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function loadYouTubeInline(ytId, startSec) {
+        const stageEl = document.getElementById('vm-stage');
+        if (!stageEl) return;
+        const sec = Number(startSec) || 0;
+        const startParam = sec > 0 ? `&start=${sec}` : '';
+        stageEl.innerHTML = `
+          <iframe class="w-full h-full border-0 bg-black"
+            src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0${startParam}"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        `;
+      }
+
+      function closeVideoModal() {
+        const modal = document.getElementById('video-modal');
+        const stageEl = document.getElementById('vm-stage');
+        if (stageEl) stageEl.innerHTML = '';
+        if (modal) modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      /* ---------------------------------------------------------
+         6. МОДАЛЬНОЕ ОКНО АНАЛИТИКИ YOUTUBE STUDIO
+         --------------------------------------------------------- */
+      function openStatModal(statKey) {
+        const item = STAT_CATALOG[statKey];
+        const modal = document.getElementById('stat-modal');
+        const badgeEl = document.getElementById('sm-badge');
+        const titleEl = document.getElementById('sm-title');
+        const bodyEl = document.getElementById('sm-body');
+
+        if (!item || !modal || !bodyEl) return;
+
+        badgeEl.textContent = item.badge;
+        titleEl.textContent = item.title;
+
+        const cardsHtml = item.metrics.map((m) => `
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div class="font-mono text-[10px] text-sky-200/70 uppercase">${m.label}</div>
+            <div class="font-display font-extrabold text-xl sm:text-2xl text-abyss-cyan mt-1">${m.value}</div>
+            <div class="text-[11px] text-sky-100/70 mt-1">${m.note}</div>
+          </div>
+        `).join('');
+
+        bodyEl.innerHTML = `
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">${cardsHtml}</div>
+            <div class="rounded-2xl overflow-hidden border border-white/15 bg-black/70">
+              <img src="${item.src}" alt="${item.title}" class="w-full h-auto block"
+                onerror="this.parentElement.style.display='none';" />
+            </div>
+          </div>
+        `;
+
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeStatModal() {
+        const modal = document.getElementById('stat-modal');
+        if (modal) modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      /* ---------------------------------------------------------
+         7. КЭШ КООРДИНАТ (НОЛЬ LAYOUT THRASHING В 60FPS ЦИКЛЕ)
+         --------------------------------------------------------- */
+      function renderAssetChecklist() {
+        const listEl = document.getElementById('asset-checklist');
+        if (!listEl) return;
+        listEl.innerHTML = EXPECTED_ASSETS.map((a) => {
+          const isUploaded = Boolean(uploadedAssetUrls[a.key]);
+          const isMissing = window.__missingAssets && window.__missingAssets.has(a.key);
+          const status = isUploaded
+            ? '<span class="text-emerald-300">✓ загружен</span>'
+            : (isMissing ? '<span class="text-amber-300">ожидает</span>' : '<span class="text-abyss-cyan">✓ assets/</span>');
+          return `
+            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 border border-white/10">
+              <span class="truncate text-sky-100/90">${a.filename}</span>
+              <span class="shrink-0 ml-2">${status}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function updateStudioButtonVisibility() {
+        const btn = document.getElementById('studio-media-btn');
+        if (!btn) return;
+        const forceStudio = window.location.search.includes('studio=1');
+        const isPreviewEnv = window.location.protocol === 'blob:' || window.location.protocol === 'file:' || window.location.hostname === 'localhost';
+        const hasMissing = window.__missingAssets && window.__missingAssets.size > 0;
+        if (forceStudio || isPreviewEnv || hasMissing) {
+          btn.classList.remove('hidden');
+        } else {
+          btn.classList.add('hidden');
+        }
+        renderAssetChecklist();
+      }
+
+      function openAssetDrawer() {
+        const drawer = document.getElementById('asset-drawer');
+        if (!drawer) return;
+        renderAssetChecklist();
+        drawer.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeAssetDrawer() {
+        const drawer = document.getElementById('asset-drawer');
+        if (drawer) drawer.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function applyUploadedAsset(key, blobUrl) {
+        uploadedAssetUrls[key] = blobUrl;
+        window.markAssetLoaded(key);
+        document.querySelectorAll(`[data-asset-key="${key}"]`).forEach((el) => {
+          if (el.tagName === 'IMG') {
+            el.src = blobUrl;
+            el.style.display = '';
+            const svgFb = el.parentElement && el.parentElement.querySelector('.artifact-svg-fallback');
+            if (svgFb) svgFb.classList.add('hidden');
+            const pFb = el.parentElement && el.parentElement.querySelector('.portrait-fallback');
+            if (pFb) pFb.classList.add('hidden');
+          }
+        });
+      }
+
+      function handleMediaFiles(fileList) {
+        if (!fileList || !fileList.length) return;
+        let matched = 0;
+        Array.from(fileList).forEach((file) => {
+          const cleanName = file.name.toLowerCase();
+          const match = EXPECTED_ASSETS.find((a) => cleanName === a.filename.toLowerCase() || cleanName.includes(a.key));
+          if (match) {
+            const url = URL.createObjectURL(file);
+            applyUploadedAsset(match.key, url);
+            matched++;
+          }
+        });
+        renderAssetChecklist();
+        if (matched > 0) {
+          showToast(`Подгружено файлов: ${matched}`);
+        } else {
+          showToast('Имена файлов не совпали с чек-листом assets/');
+        }
+      }
+
+      function resetAllUploadedAssets() {
+        Object.keys(uploadedAssetUrls).forEach((key) => {
+          try { URL.revokeObjectURL(uploadedAssetUrls[key]); } catch (_) {}
+          delete uploadedAssetUrls[key];
+          const spec = EXPECTED_ASSETS.find((a) => a.key === key);
+          if (spec) {
+            document.querySelectorAll(`[data-asset-key="${key}"]`).forEach((el) => {
+              if (el.tagName === 'IMG') {
+                el.style.display = '';
+                el.src = 'assets/' + spec.filename;
+              }
+            });
+          }
+        });
+        renderAssetChecklist();
+        showToast('Локальные загрузки сброшены');
+      }
+
+      /* ---------------------------------------------------------
+         8. КЭШ КООРДИНАТ (НОЛЬ LAYOUT THRASHING В 60FPS ЦИКЛЕ)
+         --------------------------------------------------------- */
+      const cachedMetrics = {
+        docScrollRange: 1,
+        winH: window.innerHeight || 800,
+        winW: window.innerWidth || 1280,
+        breachTop: 700,
+        breachH: 200,
+        magmaTop: 3000,
+        magmaH: 700,
+        artifacts: []
+      };
+
+      const iceStage = document.getElementById('ice-breach-stage');
+      const iceSlabLeft = document.getElementById('ice-slab-left');
+      const iceSlabRight = document.getElementById('ice-slab-right');
+      const iceShards = Array.from(document.querySelectorAll('.ice-shard'));
+      const icebergTipLayer = document.getElementById('iceberg-tip-layer');
+      const icebergFacets = document.getElementById('iceberg-parallax-facets');
+      const magmaSection = document.getElementById('level-1500');
+      const artifactNodes = Array.from(document.querySelectorAll('.artifact-node'));
+
+      function refreshLayoutMetrics() {
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        cachedMetrics.winH = window.innerHeight || 800;
+        cachedMetrics.winW = window.innerWidth || 1280;
+        cachedMetrics.docScrollRange = Math.max(1, document.documentElement.scrollHeight - cachedMetrics.winH);
+
+        if (iceStage) {
+          const r = iceStage.getBoundingClientRect();
+          cachedMetrics.breachTop = r.top + scrollY;
+          cachedMetrics.breachH = r.height || 180;
+        }
+        if (magmaSection) {
+          const r = magmaSection.getBoundingClientRect();
+          cachedMetrics.magmaTop = r.top + scrollY;
+          cachedMetrics.magmaH = r.height || 700;
+        }
+
+        cachedMetrics.artifacts = artifactNodes.map((el) => {
+          const r = el.getBoundingClientRect();
+          return {
+            el,
+            centerY: r.top + scrollY + r.height * 0.5,
+            speed: parseFloat(el.dataset.parallaxSpeed || '0.12')
+          };
+        });
+      }
+
+      /* ---------------------------------------------------------
+         9. ФИЗИКА ПУЗЫРЬКОВ (СКРОЛЛ + РЫВКИ ПОГРУЖЕНИЯ/ВСПЛЫТИЯ)
+         --------------------------------------------------------- */
+      const bubblesCanvas = document.getElementById('bubbles-canvas');
+      const bCtx = bubblesCanvas ? bubblesCanvas.getContext('2d') : null;
+      const bubbles = [];
+      let lastScrollY = window.scrollY || 0;
+      let currentDepthProgress = 0;
+
+      function resizeCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        if (bubblesCanvas) {
+          bubblesCanvas.width = Math.floor(window.innerWidth * dpr);
+          bubblesCanvas.height = Math.floor(window.innerHeight * dpr);
+          if (bCtx) bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        if (fireCanvas && magmaSection) {
+          const w = magmaSection.clientWidth || window.innerWidth;
+          const h = magmaSection.clientHeight || 720;
+          fireCanvas.width = Math.floor(w * dpr);
+          fireCanvas.height = Math.floor(h * dpr);
+          if (fCtx) fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          fireState.w = w;
+          fireState.h = h;
+        }
+      }
+
+      function spawnBubble(opts) {
+        if (bubbles.length > 260) return;
+        const w = cachedMetrics.winW;
+        const h = cachedMetrics.winH;
+        const isHot = opts && opts.hot;
+        const dir = (opts && opts.dir) || 'up'; // 'up' (всплывают вверх) или 'down' (поток вниз при всплытии)
+        const speedBoost = (opts && opts.boost) || 1;
+
+        const r = isHot
+          ? 2 + Math.random() * 5.5
+          : 2.2 + Math.random() * 8.5;
+
+        const startY = opts && typeof opts.y === 'number'
+          ? opts.y
+          : (dir === 'up' ? h + r + Math.random() * 90 : -r - Math.random() * 90);
+
+        bubbles.push({
+          x: opts && typeof opts.x === 'number' ? opts.x : Math.random() * w,
+          y: startY,
+          r,
+          vy: (dir === 'up' ? -1 : 1) * (1.8 + Math.random() * 4.8) * speedBoost,
+          vx: (Math.random() - 0.5) * 1.1,
+          wobblePhase: Math.random() * Math.PI * 2,
+          wobbleSpeed: 0.03 + Math.random() * 0.04,
+          alpha: 0.32 + Math.random() * 0.52,
+          hot: Boolean(isHot),
+          streak: speedBoost > 1.8
+        });
+      }
+
+      // Многоволновый поток пузырьков при нажатии кнопок погружения / всплытия
+      function triggerDiveBurst(direction) {
+        const bubbleDir = direction === 'down' ? 'up' : 'down';
+        const isDeep = currentDepthProgress > 0.72;
+        const waves = [0, 120, 260, 420];
+        waves.forEach((delay, waveIdx) => {
+          setTimeout(() => {
+            const count = waveIdx < 2 ? 34 : 22;
+            for (let i = 0; i < count; i++) {
+              spawnBubble({
+                dir: bubbleDir,
+                boost: 2.4 + Math.random() * 2.1,
+                hot: isDeep && Math.random() < 0.45,
+                y: bubbleDir === 'up'
+                  ? cachedMetrics.winH * (0.45 + Math.random() * 0.7)
+                  : cachedMetrics.winH * (-0.15 + Math.random() * 0.65)
+              });
+            }
+          }, delay);
+        });
+      }
+
+      function scrollToSection(sectionId, direction) {
+        const el = document.getElementById(sectionId);
+        if (!el) return;
+        triggerDiveBurst(direction || 'down');
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function updateAndDrawBubbles() {
+        if (!bCtx) return;
+        const w = cachedMetrics.winW;
+        const h = cachedMetrics.winH;
+        bCtx.clearRect(0, 0, w, h);
+
+        // Фоновые спокойные пузырьки под водой
+        if (currentDepthProgress > 0.07 && bubbles.length < 55 && Math.random() < 0.35) {
+          const nearMagma = currentDepthProgress > 0.78;
+          spawnBubble({
+            dir: 'up',
+            boost: nearMagma ? 1.15 : 0.65,
+            hot: nearMagma && Math.random() < 0.65
+          });
+        }
+
+        for (let i = bubbles.length - 1; i >= 0; i--) {
+          const b = bubbles[i];
+          b.wobblePhase += b.wobbleSpeed;
+          b.x += b.vx + Math.sin(b.wobblePhase) * 0.65;
+          b.y += b.vy;
+          // Постепенно гасим реактивный импульс до естественного всплытия
+          b.vy *= 0.992;
+          if (Math.abs(b.vy) < 1.1) {
+            b.vy = b.vy < 0 ? -1.1 : 1.1;
+          }
+
+          if (b.y < -60 || b.y > h + 80 || b.x < -40 || b.x > w + 40) {
+            bubbles.splice(i, 1);
+            continue;
+          }
+
+          // Шлейф скорости при резком погружении
+          if (b.streak && Math.abs(b.vy) > 4.2) {
+            bCtx.beginPath();
+            bCtx.moveTo(b.x, b.y);
+            bCtx.lineTo(b.x, b.y - b.vy * 3.2);
+            bCtx.strokeStyle = b.hot
+              ? `rgba(255, 165, 70, ${b.alpha * 0.32})`
+              : `rgba(165, 243, 255, ${b.alpha * 0.32})`;
+            bCtx.lineWidth = Math.max(1, b.r * 0.45);
+            bCtx.stroke();
+          }
+
+          // Оболочка пузырька
+          bCtx.beginPath();
+          bCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          bCtx.fillStyle = b.hot
+            ? `rgba(255, 140, 50, ${b.alpha * 0.22})`
+            : `rgba(175, 245, 255, ${b.alpha * 0.16})`;
+          bCtx.fill();
+          bCtx.lineWidth = 1;
+          bCtx.strokeStyle = b.hot
+            ? `rgba(255, 195, 110, ${b.alpha * 0.78})`
+            : `rgba(210, 250, 255, ${b.alpha * 0.72})`;
+          bCtx.stroke();
+
+          // Стеклянный блик внутри пузырька
+          if (b.r >= 3) {
+            bCtx.beginPath();
+            bCtx.arc(b.x - b.r * 0.32, b.y - b.r * 0.32, b.r * 0.24, 0, Math.PI * 2);
+            bCtx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.95, b.alpha + 0.25)})`;
+            bCtx.fill();
+          }
+        }
+      }
+
+      /* ---------------------------------------------------------
+         10. ПРОЦЕДУРНОЕ ПЫЛАЮЩЕЕ ПЛАМЯ И ИСКРЫ НА ДНЕ (-1500 М)
+         --------------------------------------------------------- */
+      const fireCanvas = document.getElementById('magma-fire-canvas');
+      const fCtx = fireCanvas ? fireCanvas.getContext('2d') : null;
+      const fireState = { w: 1200, h: 720, flames: [], embers: [], mouseX: 0.5, mouseActive: false };
+
+      function spawnFlameParticle() {
+        const w = fireState.w;
+        const h = fireState.h;
+        // Очаги разломов магмы вдоль дна
+        const vents = [0.14, 0.32, 0.5, 0.68, 0.86];
+        let baseX = vents[Math.floor(Math.random() * vents.length)] * w + (Math.random() - 0.5) * (w * 0.16);
+        if (fireState.mouseActive && Math.random() < 0.28) {
+          baseX = fireState.mouseX * w + (Math.random() - 0.5) * 140;
+        }
+        const maxLife = 42 + Math.random() * 44;
+        fireState.flames.push({
+          x: baseX,
+          y: h + 18,
+          vx: (Math.random() - 0.5) * 1.15,
+          vy: -(2.4 + Math.random() * 3.8),
+          radius: 26 + Math.random() * 54,
+          life: 0,
+          maxLife,
+          sway: Math.random() * Math.PI * 2
+        });
+      }
+
+      function spawnEmberParticle() {
+        const w = fireState.w;
+        const h = fireState.h;
+        fireState.embers.push({
+          x: Math.random() * w,
+          y: h - Math.random() * 60,
+          vx: (Math.random() - 0.5) * 1.6,
+          vy: -(2.2 + Math.random() * 4.5),
+          size: 1.5 + Math.random() * 2.8,
+          life: 0,
+          maxLife: 65 + Math.random() * 75,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      function updateAndDrawMagmaFire(scrollY) {
+        if (!fCtx || !fireCanvas) return;
+        // Рисуем огонь только когда пользователь приближается к секции -1500 м
+        const viewBottom = scrollY + cachedMetrics.winH;
+        if (viewBottom < cachedMetrics.magmaTop - 260) return;
+
+        const w = fireState.w;
+        const h = fireState.h;
+        fCtx.clearRect(0, 0, w, h);
+
+        // Постоянно подпитываем языки пламени и искры
+        const flameCount = cachedMetrics.winW < 640 ? 4 : 7;
+        for (let i = 0; i < flameCount; i++) {
+          if (fireState.flames.length < 150) spawnFlameParticle();
+        }
+        if (fireState.embers.length < 75 && Math.random() < 0.75) {
+          spawnEmberParticle();
+        }
+
+        // Аддитивное смешивание создаёт живое раскалённое свечение
+        fCtx.save();
+        fCtx.globalCompositeOperation = 'lighter';
+
+        // Пульсирующая база лавы у самого нижнего края
+        const pulse = 0.78 + Math.sin(performance.now() * 0.0045) * 0.14;
+        const baseGrad = fCtx.createLinearGradient(0, h - 190, 0, h);
+        baseGrad.addColorStop(0, 'rgba(255, 65, 10, 0)');
+        baseGrad.addColorStop(0.55, `rgba(255, 86, 18, ${0.24 * pulse})`);
+        baseGrad.addColorStop(1, `rgba(255, 195, 70, ${0.52 * pulse})`);
+        fCtx.fillStyle = baseGrad;
+        fCtx.fillRect(0, h - 190, w, 190);
+
+        // Языки пламени
+        for (let i = fireState.flames.length - 1; i >= 0; i--) {
+          const p = fireState.flames[i];
+          p.life++;
+          if (p.life >= p.maxLife) {
+            fireState.flames.splice(i, 1);
+            continue;
+          }
+          const t = p.life / p.maxLife;
+          p.sway += 0.11;
+          p.x += p.vx + Math.sin(p.sway) * 1.1;
+          p.y += p.vy;
+          p.vy *= 0.992;
+
+          const curRadius = p.radius * (1 - t * 0.68);
+          const alpha = (1 - t) * 0.42;
+
+          // Переход цвета: бело-жёлтое ядро → яркий оранжевый → багровый край
+          const g = fCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, curRadius);
+          if (t < 0.25) {
+            g.addColorStop(0, `rgba(255, 248, 200, ${alpha * 1.35})`);
+            g.addColorStop(0.45, `rgba(255, 152, 32, ${alpha})`);
+            g.addColorStop(1, 'rgba(220, 38, 12, 0)');
+          } else {
+            g.addColorStop(0, `rgba(255, 145, 28, ${alpha})`);
+            g.addColorStop(0.5, `rgba(235, 58, 12, ${alpha * 0.7})`);
+            g.addColorStop(1, 'rgba(130, 12, 6, 0)');
+          }
+
+          fCtx.fillStyle = g;
+          fCtx.beginPath();
+          fCtx.ellipse(p.x, p.y, curRadius * 0.75, curRadius * 1.38, 0, 0, Math.PI * 2);
+          fCtx.fill();
+        }
+
+        // Летящие искры и угольки
+        for (let i = fireState.embers.length - 1; i >= 0; i--) {
+          const e = fireState.embers[i];
+          e.life++;
+          if (e.life >= e.maxLife || e.y < 0) {
+            fireState.embers.splice(i, 1);
+            continue;
+          }
+          const t = e.life / e.maxLife;
+          e.phase += 0.14;
+          e.x += e.vx + Math.sin(e.phase) * 0.9;
+          e.y += e.vy;
+
+          const a = (1 - t) * 0.92;
+          // Ореол искры
+          fCtx.beginPath();
+          fCtx.arc(e.x, e.y, e.size * 2.4, 0, Math.PI * 2);
+          fCtx.fillStyle = `rgba(255, 110, 20, ${a * 0.28})`;
+          fCtx.fill();
+          // Яркое ядро искры
+          fCtx.beginPath();
+          fCtx.arc(e.x, e.y, e.size, 0, Math.PI * 2);
+          fCtx.fillStyle = `rgba(255, 232, 150, ${a})`;
+          fCtx.fill();
+        }
+
+        fCtx.restore();
+      }
+
+      /* ---------------------------------------------------------
+         11. ОБНОВЛЕНИЕ ПРОЛОМА ЛЬДА, ГЛУБИНОМЕРА И ПАРАЛЛАКСА
+         --------------------------------------------------------- */
+      const navPill = document.getElementById('nav-pill');
+      const navSub = document.getElementById('nav-sub');
+      const gaugeCard = document.getElementById('gauge-card');
+      const gaugeTrackBox = document.getElementById('gauge-track-box');
+      const gaugeMeters = document.getElementById('gauge-meters');
+      const gaugeAtm = document.getElementById('gauge-atm');
+      const gaugeTemp = document.getElementById('gauge-temp');
+      const gaugeCursor = document.getElementById('gauge-cursor');
+
+      let lastRenderedMeter = -1;
+      let lastIsDarkTheme = null;
+      let mouseNormX = 0;
+      let mouseNormY = 0;
+
+      function updateIceAndDepth(scrollY) {
+        const progress = Math.max(0, Math.min(1, scrollY / cachedMetrics.docScrollRange));
+        currentDepthProgress = progress;
+
+        // 1) Пролом ледяной корки
+        const breachStart = cachedMetrics.breachTop - cachedMetrics.winH * 0.85;
+        const breachSpan = cachedMetrics.winH * 0.72;
+        const breachP = Math.max(0, Math.min(1, (scrollY - breachStart) / Math.max(1, breachSpan)));
+        const easedBreach = 1 - Math.pow(1 - breachP, 2.2);
+
+        if (iceSlabLeft) {
+          iceSlabLeft.style.transform = `translate3d(${-easedBreach * 42}%, ${easedBreach * 14}px, 0) rotate(${-easedBreach * 4.5}deg)`;
+        }
+        if (iceSlabRight) {
+          iceSlabRight.style.transform = `translate3d(${easedBreach * 42}%, ${easedBreach * 14}px, 0) rotate(${easedBreach * 4.5}deg)`;
+        }
+        iceShards.forEach((shard) => {
+          const dx = parseFloat(shard.dataset.dx || '0') * easedBreach;
+          const dy = parseFloat(shard.dataset.dy || '0') * easedBreach;
+          const rot = parseFloat(shard.dataset.rot || '0') * easedBreach;
+          shard.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${rot}deg) scale(${1 - easedBreach * 0.25})`;
+          shard.style.opacity = String(Math.max(0, 1 - easedBreach * 0.85));
+        });
+
+        // 2) Параллакс надводного пика и подводных граней айсберга
+        if (icebergTipLayer && scrollY < cachedMetrics.winH * 1.4) {
+          icebergTipLayer.style.transform = `translate3d(${mouseNormX * -14}px, ${scrollY * 0.22}px, 0)`;
+        }
+        if (icebergFacets) {
+          icebergFacets.style.transform = `translate3d(${mouseNormX * 16}px, ${scrollY * -0.03}px, 0)`;
+        }
+
+        // 3) Параллакс тонущего оборудования (только на md+ экранах)
+        if (cachedMetrics.winW >= 768) {
+          const viewCenter = scrollY + cachedMetrics.winH * 0.5;
+          for (let i = 0; i < cachedMetrics.artifacts.length; i++) {
+            const item = cachedMetrics.artifacts[i];
+            const delta = viewCenter - item.centerY;
+            if (Math.abs(delta) < cachedMetrics.winH * 1.5) {
+              const ty = delta * item.speed;
+              const tx = mouseNormX * (item.speed > 0 ? 18 : -18);
+              item.el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+            }
+          }
+        }
+
+        // 4) Телеметрия глубиномера (нелинейная шкала от 0 до -1500 м)
+        const meters = Math.round(Math.pow(progress, 1.35) * 1500);
+        if (meters !== lastRenderedMeter) {
+          lastRenderedMeter = meters;
+          const depthText = meters === 0 ? '0 м' : `-${meters} м`;
+          const atm = (1 + meters * 0.1).toFixed(1);
+          let temp = -4;
+          if (meters < 100) {
+            temp = Math.round(-4 + (meters / 100) * 6);
+          } else if (meters < 950) {
+            temp = Math.round(2 + ((meters - 100) / 850) * 3);
+          } else {
+            temp = Math.round(5 + Math.pow((meters - 950) / 550, 2) * 335);
+          }
+
+          if (gaugeMeters) gaugeMeters.textContent = depthText;
+          if (gaugeAtm) gaugeAtm.textContent = `${atm} ATM`;
+          if (gaugeTemp) gaugeTemp.textContent = `${temp > 0 ? '+' : ''}${temp}°C`;
+
+          let zoneLabel = 'Поверхность';
+          if (meters >= 1100) zoneLabel = 'Жерло вулкана';
+          else if (meters >= 450) zoneLabel = 'Режиссура & Кино';
+          else if (meters >= 120) zoneLabel = 'Бизнес & Воронки';
+          else if (meters >= 15) zoneLabel = 'Флагманы';
+          if (navSub) navSub.textContent = `${depthText} · ${zoneLabel}`;
+        }
+
+        if (gaugeCursor) {
+          const trackTop = 12 + progress * 224;
+          gaugeCursor.style.top = `${trackTop}px`;
+          gaugeCursor.style.backgroundColor = progress > 0.8 ? '#ff5c1a' : '#38e8ff';
+          gaugeCursor.style.boxShadow = progress > 0.8 ? '0 0 14px #ff5c1a' : '0 0 12px #38e8ff';
+        }
+
+        // 5) Переключение светлой/тёмной темы шапки и глубиномера при уходе под лёд
+        const isDark = scrollY > cachedMetrics.winH * 0.58;
+        if (isDark !== lastIsDarkTheme) {
+          lastIsDarkTheme = isDark;
+          if (navPill) {
+            navPill.classList.toggle('bg-white/75', !isDark);
+            navPill.classList.toggle('border-white/80', !isDark);
+            navPill.classList.toggle('text-slate-900', !isDark);
+            navPill.classList.toggle('bg-[#031323]/80', isDark);
+            navPill.classList.toggle('border-abyss-cyan/25', isDark);
+            navPill.classList.toggle('text-white', isDark);
+          }
+          if (navSub) {
+            navSub.classList.toggle('text-sky-800/75', !isDark);
+            navSub.classList.toggle('text-abyss-cyan/90', isDark);
+          }
+          [gaugeCard, gaugeTrackBox].forEach((box) => {
+            if (!box) return;
+            box.classList.toggle('bg-white/80', !isDark);
+            box.classList.toggle('border-white/85', !isDark);
+            box.classList.toggle('text-slate-900', !isDark);
+            box.classList.toggle('bg-[#031323]/78', isDark);
+            box.classList.toggle('border-abyss-cyan/25', isDark);
+            box.classList.toggle('text-white', isDark);
+          });
+        }
+      }
+
+      /* ---------------------------------------------------------
+         12. ГЛАВНЫЙ АНИМАЦИОННЫЙ ЦИКЛ (60 FPS + ПАУЗА НА СКРЫТОЙ ВКЛАДКЕ)
+         --------------------------------------------------------- */
+      function animateLoop() {
+        if (!document.hidden) {
+          const scrollY = window.scrollY || window.pageYOffset || 0;
+          const scrollDelta = scrollY - lastScrollY;
+          lastScrollY = scrollY;
+
+          // Резкое пролистывание автоматически генерирует поток пузырьков
+          if (Math.abs(scrollDelta) > 16) {
+            const burstCount = Math.min(18, Math.floor(Math.abs(scrollDelta) / 9));
+            const dir = scrollDelta > 0 ? 'up' : 'down';
+            const boost = Math.min(4.2, 1.3 + Math.abs(scrollDelta) / 45);
+            const isHot = currentDepthProgress > 0.76;
+            for (let i = 0; i < burstCount; i++) {
+              spawnBubble({ dir, boost, hot: isHot && Math.random() < 0.55 });
+            }
+          }
+
+          updateIceAndDepth(scrollY);
+          updateAndDrawBubbles();
+          updateAndDrawMagmaFire(scrollY);
+        }
+        requestAnimationFrame(animateLoop);
+      }
+
+      /* ---------------------------------------------------------
+         13. СОБЫТИЯ МЫШИ, DRAG-AND-DROP, КЛАВИАТУРЫ И ПОЯВЛЕНИЯ
+         --------------------------------------------------------- */
+      function bindEvents() {
+        // Кристаллический блик за курсором внутри карточек + раздувание огня
+        window.addEventListener('mousemove', (e) => {
+          mouseNormX = (e.clientX / Math.max(1, cachedMetrics.winW)) * 2 - 1;
+          mouseNormY = (e.clientY / Math.max(1, cachedMetrics.winH)) * 2 - 1;
+          fireState.mouseX = e.clientX / Math.max(1, cachedMetrics.winW);
+          fireState.mouseActive = true;
+        }, { passive: true });
+
+        document.querySelectorAll('.ice-embedded').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+          }, { passive: true });
+        });
+
+        // Закрытие модалок по клику на фон и Escape
+        const videoModal = document.getElementById('video-modal');
+        if (videoModal) {
+          videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) closeVideoModal();
+          });
+        }
+        const statModal = document.getElementById('stat-modal');
+        if (statModal) {
+          statModal.addEventListener('click', (e) => {
+            if (e.target === statModal) closeStatModal();
+          });
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeVideoModal();
+            closeStatModal();
+          }
+        });
+
+        // IntersectionObserver для плавного проявления блоков из толщи льда
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+          document.querySelectorAll('.ice-reveal').forEach((el) => observer.observe(el));
+        } else {
+          document.querySelectorAll('.ice-reveal').forEach((el) => el.classList.add('is-visible'));
+        }
+
+        // Ресайз с защитой от дёрганья на мобильных при скрытии адресной строки
+        let lastResizeW = window.innerWidth;
+        window.addEventListener('resize', () => {
+          const newW = window.innerWidth;
+          if (Math.abs(newW - lastResizeW) > 10 || newW >= 768) {
+            lastResizeW = newW;
+            resizeCanvases();
+          }
+          refreshLayoutMetrics();
+        }, { passive: true });
+
+        if ('ResizeObserver' in window) {
+          const ro = new ResizeObserver(() => refreshLayoutMetrics());
+          ro.observe(document.body);
+        }
+      }
+
+      /* ---------------------------------------------------------
+         14. ЯВНЫЙ ЭКСПОРТ ВСЕХ ОБРАБОТЧИКОВ В ГЛОБАЛЬНЫЙ WINDOW
+         --------------------------------------------------------- */
+      window.openVideoModal = openVideoModal;
+      window.closeVideoModal = closeVideoModal;
+      window.loadYouTubeInline = loadYouTubeInline;
+      window.openStatModal = openStatModal;
+      window.closeStatModal = closeStatModal;
+      window.switchCardTab = switchCardTab;
+      window.openAssetDrawer = openAssetDrawer;
+      window.closeAssetDrawer = closeAssetDrawer;
+      window.handleMediaFiles = handleMediaFiles;
+      window.resetAllUploadedAssets = resetAllUploadedAssets;
+      window.copyToClipboard = copyToClipboard;
+      window.scrollToSection = scrollToSection;
+      window.updateStudioButtonVisibility = updateStudioButtonVisibility;
+
+      /* ---------------------------------------------------------
+         13. ЯВНЫЙ ЭКСПОРТ ВСЕХ ОБРАБОТЧИКОВ В ГЛОБАЛЬНЫЙ WINDOW
+         --------------------------------------------------------- */
+      window.openVideoModal = openVideoModal;
+      window.closeVideoModal = closeVideoModal;
+      window.loadYouTubeInline = loadYouTubeInline;
+      window.openStatModal = openStatModal;
+      window.closeStatModal = closeStatModal;
+      window.switchCardTab = switchCardTab;
+      window.copyToClipboard = copyToClipboard;
+      window.scrollToSection = scrollToSection;
+
+      /* ---------------------------------------------------------
+         14. СТАРТ ПРИЛОЖЕНИЯ ПОСЛЕ ЗАГРУЗКИ ОКНА
+         --------------------------------------------------------- */
+      window.addEventListener('load', () => {
+        try {
+          bindEvents();
+          resizeCanvases();
+          refreshLayoutMetrics();
+          updateIceAndDepth(window.scrollY || 0);
+          requestAnimationFrame(animateLoop);
+        } catch (err) {
+          console.error('Portfolio init error:', err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

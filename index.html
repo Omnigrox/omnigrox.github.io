@@ -316,9 +316,9 @@
 <body class="ocean-world antialiased selection:bg-abyss-cyan/30 selection:text-white">
 
   <!-- =========================================================
-       СЛОЙ 1: ГЛОБАЛЬНЫЙ CANVAS ПУЗЫРЬКОВ (ПОВЕРХ КАРТОЧЕК, z-30)
+       СЛОЙ 1: ГЛОБАЛЬНЫЙ CANVAS ПУЗЫРЬКОВ (НА ЗАДНЕМ ФОНЕ, ЗА КАРТОЧКАМИ)
        ========================================================= -->
-  <canvas id="bubbles-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-30"></canvas>
+  <canvas id="bubbles-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[5]"></canvas>
 
   <!-- =========================================================
        СЛОЙ 2: ФИКСИРОВАННАЯ НАВИГАЦИЯ (АДАПТИВНАЯ ТЕМА СВЕТЛАЯ/ТЁМНАЯ)
@@ -1964,108 +1964,6 @@
       /* ---------------------------------------------------------
          7. КЭШ КООРДИНАТ (НОЛЬ LAYOUT THRASHING В 60FPS ЦИКЛЕ)
          --------------------------------------------------------- */
-      function renderAssetChecklist() {
-        const listEl = document.getElementById('asset-checklist');
-        if (!listEl) return;
-        listEl.innerHTML = EXPECTED_ASSETS.map((a) => {
-          const isUploaded = Boolean(uploadedAssetUrls[a.key]);
-          const isMissing = window.__missingAssets && window.__missingAssets.has(a.key);
-          const status = isUploaded
-            ? '<span class="text-emerald-300">✓ загружен</span>'
-            : (isMissing ? '<span class="text-amber-300">ожидает</span>' : '<span class="text-abyss-cyan">✓ assets/</span>');
-          return `
-            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 border border-white/10">
-              <span class="truncate text-sky-100/90">${a.filename}</span>
-              <span class="shrink-0 ml-2">${status}</span>
-            </div>
-          `;
-        }).join('');
-      }
-
-      function updateStudioButtonVisibility() {
-        const btn = document.getElementById('studio-media-btn');
-        if (!btn) return;
-        const forceStudio = window.location.search.includes('studio=1');
-        const isPreviewEnv = window.location.protocol === 'blob:' || window.location.protocol === 'file:' || window.location.hostname === 'localhost';
-        const hasMissing = window.__missingAssets && window.__missingAssets.size > 0;
-        if (forceStudio || isPreviewEnv || hasMissing) {
-          btn.classList.remove('hidden');
-        } else {
-          btn.classList.add('hidden');
-        }
-        renderAssetChecklist();
-      }
-
-      function openAssetDrawer() {
-        const drawer = document.getElementById('asset-drawer');
-        if (!drawer) return;
-        renderAssetChecklist();
-        drawer.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeAssetDrawer() {
-        const drawer = document.getElementById('asset-drawer');
-        if (drawer) drawer.classList.add('hidden');
-        document.body.style.overflow = '';
-      }
-
-      function applyUploadedAsset(key, blobUrl) {
-        uploadedAssetUrls[key] = blobUrl;
-        window.markAssetLoaded(key);
-        document.querySelectorAll(`[data-asset-key="${key}"]`).forEach((el) => {
-          if (el.tagName === 'IMG') {
-            el.src = blobUrl;
-            el.style.display = '';
-            const svgFb = el.parentElement && el.parentElement.querySelector('.artifact-svg-fallback');
-            if (svgFb) svgFb.classList.add('hidden');
-            const pFb = el.parentElement && el.parentElement.querySelector('.portrait-fallback');
-            if (pFb) pFb.classList.add('hidden');
-          }
-        });
-      }
-
-      function handleMediaFiles(fileList) {
-        if (!fileList || !fileList.length) return;
-        let matched = 0;
-        Array.from(fileList).forEach((file) => {
-          const cleanName = file.name.toLowerCase();
-          const match = EXPECTED_ASSETS.find((a) => cleanName === a.filename.toLowerCase() || cleanName.includes(a.key));
-          if (match) {
-            const url = URL.createObjectURL(file);
-            applyUploadedAsset(match.key, url);
-            matched++;
-          }
-        });
-        renderAssetChecklist();
-        if (matched > 0) {
-          showToast(`Подгружено файлов: ${matched}`);
-        } else {
-          showToast('Имена файлов не совпали с чек-листом assets/');
-        }
-      }
-
-      function resetAllUploadedAssets() {
-        Object.keys(uploadedAssetUrls).forEach((key) => {
-          try { URL.revokeObjectURL(uploadedAssetUrls[key]); } catch (_) {}
-          delete uploadedAssetUrls[key];
-          const spec = EXPECTED_ASSETS.find((a) => a.key === key);
-          if (spec) {
-            document.querySelectorAll(`[data-asset-key="${key}"]`).forEach((el) => {
-              if (el.tagName === 'IMG') {
-                el.style.display = '';
-                el.src = 'assets/' + spec.filename;
-              }
-            });
-          }
-        });
-        renderAssetChecklist();
-        showToast('Локальные загрузки сброшены');
-      }
-
-      /* ---------------------------------------------------------
-         8. КЭШ КООРДИНАТ (НОЛЬ LAYOUT THRASHING В 60FPS ЦИКЛЕ)
-         --------------------------------------------------------- */
       const cachedMetrics = {
         docScrollRange: 1,
         winH: window.innerHeight || 800,
@@ -2164,7 +2062,7 @@
           vx: (Math.random() - 0.5) * 1.1,
           wobblePhase: Math.random() * Math.PI * 2,
           wobbleSpeed: 0.03 + Math.random() * 0.04,
-          alpha: 0.32 + Math.random() * 0.52,
+          alpha: 0.22 + Math.random() * 0.36,
           hot: Boolean(isHot),
           streak: speedBoost > 1.8
         });
@@ -2631,23 +2529,6 @@
           ro.observe(document.body);
         }
       }
-
-      /* ---------------------------------------------------------
-         14. ЯВНЫЙ ЭКСПОРТ ВСЕХ ОБРАБОТЧИКОВ В ГЛОБАЛЬНЫЙ WINDOW
-         --------------------------------------------------------- */
-      window.openVideoModal = openVideoModal;
-      window.closeVideoModal = closeVideoModal;
-      window.loadYouTubeInline = loadYouTubeInline;
-      window.openStatModal = openStatModal;
-      window.closeStatModal = closeStatModal;
-      window.switchCardTab = switchCardTab;
-      window.openAssetDrawer = openAssetDrawer;
-      window.closeAssetDrawer = closeAssetDrawer;
-      window.handleMediaFiles = handleMediaFiles;
-      window.resetAllUploadedAssets = resetAllUploadedAssets;
-      window.copyToClipboard = copyToClipboard;
-      window.scrollToSection = scrollToSection;
-      window.updateStudioButtonVisibility = updateStudioButtonVisibility;
 
       /* ---------------------------------------------------------
          13. ЯВНЫЙ ЭКСПОРТ ВСЕХ ОБРАБОТЧИКОВ В ГЛОБАЛЬНЫЙ WINDOW
